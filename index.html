@@ -1,0 +1,4084 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#B86420" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#181310" media="(prefers-color-scheme: dark)">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="홈로스팅">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" type="image/png" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<title>홈로스팅 노트</title>
+<style>
+/* ───────────────────────────────────────────────────────────────────────
+   홈로스팅 노트 — 이 화면이 될 수 있었던 서로 다른 세 가지 소재
+   1) 로스터리 작업대의 무쇠·구리 계기판 (Roaster's Control Panel):
+      드럼 로스터 옆에 박아 둔 압력계·온도계·스톱워치 한 판. 구리 스위치를 누른다.
+   2) 배전실 벽의 카페 메뉴판: 검은 판에 흰 분필 글씨, 나무 테두리.
+   3) 구멍 뚫린 도화지에 연필로 그린 배전 곡선 노트: 모눈 위 온도 그래프.
+   → 이 요청(1팝 타이머 · DTR · 커핑)에 맞는 것은 1번.
+      로스터가 드럼 앞에서 한 손으로 조작하는 계기판으로 만든다.
+      · 라이트 모드 바탕: 은은하게 구운 로스터리 작업대 톤(#F3EDE4 ~ #E9E0D3)
+      · 글씨: 짙은 에스프레소(#231A15)   · 포인트: 구리·앰버(#B86420 / #D48238)
+      · 다크 모드: 무쇠 로스터 드럼 톤(#181310 바탕, #241C17 패널,
+        #F5ECE3 글씨, #E09145 구리 강조)
+      · 배치: 타이머는 계기판 가운데 큰 스톱워치 창(무쇠 베젤 + 에나멜 문자판),
+        그 아래 구리 스위치 같은 구간 버튼, DTR은 보조 눈금. 기록은 계기판 옆에
+        꽂아 둔 배전 카드, 생두는 계량 저울 위의 생두 통으로 읽히게 놓는다.
+   ─────────────────────────────────────────────────────────────────────── */
+
+:root {
+  color-scheme: light dark;
+  --bg-solid: #EDE5D9;
+  --bg-grad: radial-gradient(120% 55% at 85% -8%, #F6F0E8 0%, rgba(246, 240, 232, 0) 62%), linear-gradient(180deg, #F3EDE4 0%, #EDE5D9 52%, #E9E0D3 100%);
+  --panel: #FCF9F4;
+  --panel-2: #F2EBDD;
+  --ink: #231A15;
+  --ink-2: #5B4B41;
+  --ink-3: #6B594D;
+  --line: #D8C9B3;
+  --line-strong: #C6B296;
+  --copper: #B86420;
+  --copper-2: #D48238;
+  --copper-deep: #9C5119;
+  --copper-text: #8A4512;
+  --btn-primary: #A5561A;
+  --btn-primary-ink: #FFFFFF;
+  --btn-primary-shadow: #7A3D0E;
+  --focus: #8A4512;
+  --focus-ring: rgba(184, 100, 32, .28);
+  --danger: #A9382A;
+  --danger-ink: #FFFFFF;
+  --danger-text: #9E2C1E;
+  --danger-border: #E3B4AA;
+  --danger-bg: #FBEAE5;
+  --ok: #3E6B34;
+  --badge-bg: #F6E3CD;
+  --track: #E3D7C4;
+  --tl-dry: #D8B77E;
+  --tl-maillard: #C1742F;
+  --tl-develop: #8A4512;
+  --rivet: #CBB99E;
+  --dial-from: #FFFDF8;
+  --dial-to: #EDE3D2;
+  --dial-line: #D9C9B2;
+  --dial-shadow: 0 1px 0 rgba(255, 255, 255, .5);
+  --shadow: inset 0 1px 0 rgba(255, 255, 255, .75), 0 2px 8px rgba(70, 42, 16, .08);
+  --toast-bg: #231A15;
+  --toast-ink: #FFF7EE;
+  --tab-active-bg: #A5561A;
+  --tab-active-ink: #FFFFFF;
+  --tabbar-bg: rgba(237, 229, 217, .95);
+  --gauge-from: #3B2C22;
+  --gauge-mid: #251B15;
+  --gauge-to: #1A120E;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-solid: #181310;
+    --bg-grad: radial-gradient(120% 55% at 85% -8%, #2B221C 0%, rgba(43, 34, 28, 0) 62%), linear-gradient(180deg, #1B1612 0%, #181310 55%, #14100D 100%);
+    --panel: #241C17;
+    --panel-2: #2E241D;
+    --ink: #F5ECE3;
+    --ink-2: #CDBEB0;
+    --ink-3: #A5947F;
+    --line: #3A2D24;
+    --line-strong: #57443A;
+    --copper: #E09145;
+    --copper-2: #E8A45C;
+    --copper-deep: #C9782E;
+    --copper-text: #E8A45C;
+    --btn-primary: #E09145;
+    --btn-primary-ink: #1B120C;
+    --btn-primary-shadow: #8F5520;
+    --focus: #E8A45C;
+    --focus-ring: rgba(224, 145, 69, .35);
+    --danger: #C24B3B;
+    --danger-ink: #FFFFFF;
+    --danger-text: #FFA595;
+    --danger-border: #6A3A31;
+    --danger-bg: #38201B;
+    --ok: #9FD08F;
+    --badge-bg: #3E2A18;
+    --track: #33271F;
+    --tl-dry: #A88A5C;
+    --tl-maillard: #C9782E;
+    --tl-develop: #F0B26B;
+    --rivet: #8F6440;
+    --dial-from: #2E241D;
+    --dial-to: #1D1612;
+    --dial-line: #4B3A2E;
+    --dial-shadow: none;
+    --shadow: inset 0 1px 0 rgba(255, 255, 255, .04), 0 2px 10px rgba(0, 0, 0, .34);
+    --toast-bg: #F5ECE3;
+    --toast-ink: #231A15;
+    --tab-active-bg: #E09145;
+    --tab-active-ink: #1B120C;
+    --tabbar-bg: rgba(24, 19, 16, .95);
+    --gauge-from: #2B211B;
+    --gauge-mid: #1F1713;
+    --gauge-to: #16110E;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; }
+html, body { margin: 0; padding: 0; }
+
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  background-color: var(--bg-solid);
+  background-image: var(--bg-grad);
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  color: var(--ink);
+  font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  padding-bottom: env(safe-area-inset-bottom);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+h1, h2, h3 { font-family: 'Hahmlet', 'Nanum Myeongjo', Georgia, serif; color: var(--ink); }
+button, input, select, textarea { font-family: inherit; }
+button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 6px; }
+
+.mono {
+  font-family: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+}
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+.glyph {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  flex: none;
+  vertical-align: middle;
+}
+
+/* ───────── 기본 틀 ───────── */
+.app {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 16px calc(40px + env(safe-area-inset-bottom));
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 2px 10px;
+}
+.brand-glyph { width: 28px; height: 28px; color: var(--copper); }
+.topbar h1 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+
+.tabbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  margin: 0 -16px;
+  padding: 8px 16px;
+  background: var(--tabbar-bg);
+  border-bottom: 1px solid var(--line);
+}
+.tabs {
+  display: flex;
+  gap: 4px;
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 4px;
+  background: var(--panel-2);
+  border: 1px solid var(--line-strong);
+  border-radius: 16px;
+  box-shadow: inset 0 1px 3px rgba(60, 35, 12, .10);
+}
+.tab {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 46px;
+  min-width: 44px;
+  padding: 0 10px;
+  border: none;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--ink-2);
+  font-size: 15.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color .15s ease, color .15s ease, transform .08s ease;
+}
+.tab:active { transform: scale(.97); }
+.tab.is-active {
+  background: var(--tab-active-bg);
+  color: var(--tab-active-ink);
+  box-shadow: 0 2px 0 var(--btn-primary-shadow), inset 0 1px 0 rgba(255, 255, 255, .18);
+}
+.tab .glyph { width: 19px; height: 19px; }
+
+main { padding-top: 14px; }
+.panel { min-width: 0; }
+
+/* ───────── 판(plate)과 이음못 ───────── */
+.plate, #bean-form, #records-detail-view, .empty {
+  scroll-margin-top: 86px;
+}
+.plate {
+  position: relative;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  padding: 16px;
+}
+.riveted { position: relative; }
+.riveted::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 11px 11px, var(--rivet) 0 2.6px, transparent 3.2px),
+    radial-gradient(circle at calc(100% - 11px) 11px, var(--rivet) 0 2.6px, transparent 3.2px),
+    radial-gradient(circle at 11px calc(100% - 11px), var(--rivet) 0 2.6px, transparent 3.2px),
+    radial-gradient(circle at calc(100% - 11px) calc(100% - 11px), var(--rivet) 0 2.6px, transparent 3.2px);
+  opacity: .9;
+}
+.plate.riveted { padding: 22px 20px 20px; }
+
+.plate-title {
+  margin: 0;
+  font-family: 'Hahmlet', Georgia, serif;
+  font-size: 18.5px;
+  font-weight: 700;
+  line-height: 1.3;
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.plate-title-sub {
+  font-family: 'Pretendard', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+.hint { margin: 4px 0 0; font-size: 13.5px; color: var(--ink-2); line-height: 1.5; }
+.optional { font-weight: 500; color: var(--ink-3); font-size: 12.5px; }
+.req { font-weight: 600; color: var(--copper-text); font-size: 12px; }
+
+/* ───────── 버튼 ───────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 16px;
+  border-radius: 12px;
+  border: 1.5px solid transparent;
+  font-size: 15.5px;
+  font-weight: 700;
+  line-height: 1.2;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: transform .08s ease, background-color .15s ease, border-color .15s ease, box-shadow .15s ease;
+}
+.btn:active { transform: translateY(1px) scale(.985); }
+.btn[disabled] { opacity: .42; cursor: not-allowed; transform: none; }
+.btn-sm { padding: 0 12px; font-size: 14.5px; }
+.btn-block { display: flex; width: 100%; }
+.btn-primary {
+  background: var(--btn-primary);
+  color: var(--btn-primary-ink);
+  box-shadow: 0 3px 0 var(--btn-primary-shadow), inset 0 1px 0 rgba(255, 255, 255, .22);
+}
+.btn-primary:active { box-shadow: 0 1px 0 var(--btn-primary-shadow), inset 0 1px 0 rgba(255, 255, 255, .22); }
+.btn-ghost {
+  background: var(--panel);
+  color: var(--ink);
+  border-color: var(--line-strong);
+}
+.btn-ghost:active { background: var(--panel-2); }
+.btn-danger { background: var(--danger); color: var(--danger-ink); box-shadow: 0 3px 0 rgba(0, 0, 0, .2); }
+.btn-danger-ghost {
+  background: transparent;
+  color: var(--danger-text);
+  border-color: var(--danger-border);
+}
+.btn-text {
+  background: transparent;
+  border: none;
+  color: var(--copper-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  padding: 0 8px;
+}
+.btn-quick {
+  flex: 1;
+  min-width: 44px;
+  padding: 0 6px;
+  background: var(--panel-2);
+  color: var(--ink);
+  border-color: var(--line-strong);
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 13.5px;
+  font-weight: 700;
+}
+.btn-quick:active { background: var(--badge-bg); }
+
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  padding: 0;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ink-2);
+  cursor: pointer;
+  flex: none;
+  transition: transform .08s ease, background-color .15s ease;
+}
+.icon-btn:active { transform: scale(.94); background: var(--panel-2); }
+
+.link-btn {
+  display: inline;
+  min-height: 44px;
+  padding: 0 2px;
+  border: none;
+  background: none;
+  color: var(--copper-text);
+  font-size: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+/* ───────── 입력 ───────── */
+input[type="text"],
+input[type="number"],
+input[type="date"],
+select,
+textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1.5px solid var(--line-strong);
+  border-radius: 12px;
+  background: var(--panel-2);
+  color: var(--ink);
+  font-size: 16px;
+  line-height: 1.4;
+  box-shadow: inset 0 1px 2px rgba(60, 35, 12, .08);
+  -webkit-appearance: none;
+  appearance: none;
+}
+textarea { min-height: 64px; resize: vertical; line-height: 1.5; }
+input::placeholder, textarea::placeholder { color: var(--ink-3); opacity: 1; }
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--copper);
+  box-shadow: 0 0 0 3px var(--focus-ring);
+}
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+input[type="number"] { -moz-appearance: textfield; }
+input[type="date"] { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 14.5px; }
+input[type="date"]::-webkit-calendar-picker-indicator { opacity: .65; }
+
+.field { display: flex; flex-direction: column; gap: 6px; margin-top: 12px; min-width: 0; }
+.field:first-child { margin-top: 0; }
+.field > label, .label-text { font-size: 13.5px; font-weight: 700; color: var(--ink-2); }
+.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+.field-row .field { margin-top: 0; }
+
+.select-wrap { position: relative; }
+.select-wrap select { padding-right: 40px; }
+.select-chevron {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  color: var(--ink-2);
+}
+
+.input-unit { position: relative; }
+.input-unit input {
+  padding-right: 34px;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-weight: 700;
+  font-size: 17px;
+}
+.input-unit span {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--ink-2);
+  font-size: 14px;
+  font-weight: 600;
+  pointer-events: none;
+}
+
+.check-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  margin-top: 12px;
+  font-size: 14.5px;
+  color: var(--ink);
+  cursor: pointer;
+}
+.check-row.is-disabled { cursor: default; }
+.check-row input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.check-box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  flex: none;
+  border: 2px solid var(--line-strong);
+  border-radius: 8px;
+  background: var(--panel-2);
+  color: transparent;
+  transition: background-color .12s ease, border-color .12s ease;
+}
+.check-box .glyph { width: 17px; height: 17px; }
+.check-row input:checked + .check-box {
+  background: var(--btn-primary);
+  border-color: var(--btn-primary);
+  color: var(--btn-primary-ink);
+}
+.check-row input:focus-visible + .check-box { outline: 3px solid var(--focus); outline-offset: 2px; }
+.check-row input:disabled ~ span:last-child { opacity: .6; }
+.check-row input:disabled + .check-box { opacity: .55; }
+
+.form-error {
+  margin: 10px 0 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--danger-border);
+  background: var(--danger-bg);
+  color: var(--danger-text);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+/* ───────── 저장 알림 배너 ───────── */
+.saved-banner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+  padding: 10px 10px 10px 14px;
+  border: 1.5px solid var(--copper);
+  border-radius: 14px;
+  background: var(--badge-bg);
+}
+.saved-banner > .glyph { width: 22px; height: 22px; color: var(--copper-text); }
+.saved-text { display: flex; flex-direction: column; gap: 1px; flex: 1; min-width: 150px; }
+.saved-text strong { font-size: 15px; color: var(--ink); }
+.saved-text span { font-size: 13px; color: var(--ink-2); line-height: 1.4; }
+.saved-banner .btn-ghost { background: var(--panel); }
+
+/* ───────── 타이머 배치 ───────── */
+.timer-layout { display: flex; flex-direction: column; gap: 14px; }
+.timer-col { display: contents; min-width: 0; }
+.order-gauge { order: 1; }
+.order-dtr { order: 2; }
+.order-prep { order: 3; }
+.order-phases { order: 4; }
+.order-after { order: 5; }
+.timer-col > * { min-width: 0; }
+
+/* 계기판 (항상 무쇠 톤) */
+.gauge {
+  --rivet: #C9863F;
+  background: linear-gradient(160deg, var(--gauge-from) 0%, var(--gauge-mid) 55%, var(--gauge-to) 100%);
+  border: 1px solid #120D0A;
+  border-radius: 24px;
+  padding: 20px 16px 16px;
+  color: #F5ECE3;
+  box-shadow: 0 10px 26px rgba(24, 14, 8, .30), inset 0 1px 0 rgba(255, 255, 255, .12);
+}
+.gauge-bezel {
+  padding: 6px;
+  border-radius: 18px;
+  background: linear-gradient(145deg, #D48238 0%, #8A4512 38%, #C9782E 62%, #7A3C10 100%);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, .35), 0 3px 8px rgba(0, 0, 0, .45);
+}
+.dial {
+  position: relative;
+  padding: 14px 12px 12px;
+  border-radius: 13px;
+  border: 1px solid var(--dial-line);
+  background: radial-gradient(120% 100% at 50% 0%, var(--dial-from) 0%, var(--dial-to) 100%);
+  color: var(--ink);
+  text-align: center;
+  overflow: hidden;
+  box-shadow: inset 0 2px 6px rgba(60, 35, 12, .18);
+}
+.dial-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  color: var(--ink-2);
+}
+.dial-label .glyph { width: 16px; height: 16px; color: var(--copper-text); }
+.clock {
+  margin-top: 2px;
+  font-size: clamp(52px, 17vw, 76px);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  text-shadow: var(--dial-shadow);
+}
+.dial-state {
+  min-height: 1.5em;
+  padding-bottom: 8px;
+  font-size: 13.5px;
+  color: var(--ink-2);
+  line-height: 1.45;
+}
+.dial-ticks {
+  height: 8px;
+  margin: 0 6px;
+  border-radius: 2px;
+  background-image: repeating-linear-gradient(90deg, var(--ink-3) 0 1px, transparent 1px 12px);
+  opacity: .45;
+}
+.gauge-controls {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px;
+  margin-top: 12px;
+}
+.btn-clock { min-height: 56px; font-size: 18px; }
+.gauge .btn-ghost {
+  background: rgba(255, 255, 255, .08);
+  color: #F5ECE3;
+  border-color: rgba(255, 255, 255, .26);
+}
+.gauge .btn-ghost:active { background: rgba(255, 255, 255, .16); }
+.gauge .btn-primary { box-shadow: 0 3px 0 #5E2F0A, inset 0 1px 0 rgba(255, 255, 255, .25); }
+.reset-confirm {
+  margin-top: 10px;
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, .18);
+  background: rgba(0, 0, 0, .28);
+  color: #F5ECE3;
+}
+.reset-confirm p { margin: 0 0 8px; font-size: 14.5px; font-weight: 600; line-height: 1.45; }
+.confirm-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+/* DTR */
+.dtr-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; }
+.dtr-title { min-width: 0; }
+.dtr-value {
+  font-size: 42px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--copper-text);
+  white-space: nowrap;
+}
+.dtr-sub { margin-top: 8px; font-size: 13.5px; color: var(--ink-2); line-height: 1.45; }
+.timer-track { margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--line-strong); }
+
+/* 구간 버튼 (구리 스위치) */
+.phase-list { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+.phase-btn,
+.phase-done {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 58px;
+  padding: 8px 12px;
+  border: 1.5px solid var(--line-strong);
+  border-radius: 12px;
+  background: var(--panel-2);
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: transform .08s ease, background-color .15s ease, border-color .15s ease;
+}
+.phase-btn:active { background: var(--badge-bg); transform: scale(.99); }
+.phase-ico { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; flex: none; color: var(--copper-text); }
+.phase-txt { display: flex; flex-direction: column; gap: 1px; flex: 1; min-width: 0; }
+.phase-name { font-size: 16px; font-weight: 700; line-height: 1.3; }
+.phase-name small { font-size: 12.5px; font-weight: 600; color: var(--ink-2); margin-left: 4px; }
+.phase-sub { font-size: 12.5px; color: var(--ink-2); line-height: 1.35; }
+.phase-hint { flex: none; font-size: 12.5px; font-weight: 600; color: var(--ink-3); white-space: nowrap; }
+.phase-row.recorded { display: flex; align-items: stretch; gap: 6px; }
+.phase-done {
+  flex: 1;
+  min-width: 0;
+  border-color: var(--copper);
+  background: var(--badge-bg);
+}
+.phase-done:active { transform: scale(.99); background: var(--panel-2); }
+.phase-time {
+  flex: none;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-weight: 700;
+  font-size: 21px;
+  color: var(--copper-text);
+  font-variant-numeric: tabular-nums;
+}
+.phase-edit-ico { width: 18px; height: 18px; color: var(--ink-2); flex: none; }
+.phase-edit {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 12px 12px;
+  border: 1.5px solid var(--copper);
+  border-radius: 12px;
+  background: var(--panel-2);
+}
+.phase-edit-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.phase-edit-row { display: flex; align-items: center; gap: 6px; }
+.phase-edit-row input { flex: 1; min-width: 0; font-weight: 700; text-align: center; }
+.phase-edit .form-error { margin: 0; }
+
+/* 배전도 바 */
+.level-bar { display: flex; gap: 4px; }
+.level-seg {
+  position: relative;
+  flex: 1;
+  min-width: 44px;
+  height: 50px;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 9px;
+  cursor: pointer;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .28), inset 0 -3px 4px rgba(0, 0, 0, .28);
+  transition: transform .08s ease, border-color .12s ease;
+}
+.level-seg.lv1 { background: #D9B98D; }
+.level-seg.lv2 { background: #BE8B58; }
+.level-seg.lv3 { background: #9A6238; }
+.level-seg.lv4 { background: #6A4128; }
+.level-seg.lv5 { background: #3A2317; }
+.level-seg:active { transform: scale(.96); }
+.level-seg.is-on {
+  border-color: var(--ink);
+  transform: translateY(-2px);
+  box-shadow: 0 0 0 2px var(--panel), 0 3px 8px rgba(0, 0, 0, .25);
+}
+.level-seg.is-on::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 14px;
+  height: 14px;
+  margin: -7px 0 0 -7px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  border: 3px solid #231A15;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, .7);
+}
+.level-current { margin: 6px 0 0; font-size: 15px; font-weight: 700; color: var(--ink); }
+
+.loss-readout {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border: 1px dashed var(--line-strong);
+  border-radius: 10px;
+  background: var(--panel-2);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.45;
+}
+.loss-readout b { font-size: 17px; color: var(--copper-text); }
+.loss-sub { font-weight: 500; color: var(--ink-2); font-size: 13px; }
+.btn-save { margin-top: 14px; min-height: 52px; font-size: 17px; }
+
+/* ───────── 섹션 머리 ───────── */
+.section-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 2px 2px 12px;
+}
+.section-title { margin: 0; font-size: 24px; line-height: 1.25; font-weight: 700; }
+.section-sub { margin: 2px 0 0; font-size: 13.5px; color: var(--ink-2); }
+
+/* 빈 상태 */
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 34px 18px;
+  border: 1.5px dashed var(--line-strong);
+  border-radius: 16px;
+  background: var(--panel-2);
+  text-align: center;
+}
+.glyph.empty-glyph { width: 40px; height: 40px; color: var(--copper); }
+.empty h3 { margin: 4px 0 0; font-size: 20px; }
+.empty p { margin: 0; max-width: 30em; font-size: 14.5px; color: var(--ink-2); line-height: 1.55; }
+.empty-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 6px; }
+
+/* ───────── 기록 목록 ───────── */
+.roast-list { display: grid; grid-template-columns: 1fr; gap: 10px; }
+.roast-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  width: 100%;
+  min-height: 98px;
+  padding: 14px 34px 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--panel);
+  box-shadow: var(--shadow);
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: transform .08s ease, border-color .15s ease;
+}
+.roast-card:active { transform: scale(.99); border-color: var(--copper); }
+.roast-card::after {
+  content: "";
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  width: 9px;
+  height: 9px;
+  border-right: 2px solid var(--ink-3);
+  border-top: 2px solid var(--ink-3);
+  transform: translateY(-50%) rotate(45deg);
+  border-radius: 1px;
+}
+.rc-top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.rc-date { font-size: 13px; font-weight: 600; color: var(--ink-2); }
+.rc-name { font-size: 17.5px; font-weight: 700; line-height: 1.3; overflow-wrap: anywhere; }
+.rc-metrics { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 2px; font-size: 13.5px; color: var(--ink-2); }
+.rc-m { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+.rc-m .glyph { width: 15px; height: 15px; color: var(--copper-text); }
+.rc-m b { font-size: 14.5px; font-weight: 700; color: var(--ink); }
+
+.level-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px 3px 8px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--panel-2);
+  color: var(--ink);
+  font-size: 12.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.level-chip i { display: inline-block; width: 11px; height: 11px; border-radius: 50%; border: 1px solid rgba(0, 0, 0, .28); }
+.level-chip.lv1 i { background: #D9B98D; }
+.level-chip.lv2 i { background: #BE8B58; }
+.level-chip.lv3 i { background: #9A6238; }
+.level-chip.lv4 i { background: #6A4128; }
+.level-chip.lv5 i { background: #3A2317; }
+
+.sample-actions { display: flex; flex-direction: column; align-items: center; gap: 8px; margin-top: 18px; }
+.sample-actions .confirm-row { width: 100%; max-width: 440px; }
+
+/* ───────── 저장 위치·백업 ───────── */
+.store-line { margin: -6px 2px 12px; font-size: 12.5px; color: var(--ink-3); }
+.store-line b { font-weight: 600; color: var(--ink-2); }
+.backup-plate { margin-top: 18px; }
+.backup-plate .hint { margin-bottom: 10px; }
+.backup-plate .hint b { font-weight: 700; color: var(--ink); }
+.backup-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.backup-actions .btn { flex: 1 1 150px; }
+.backup-result { margin-top: 10px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel-2); font-size: 14px; line-height: 1.5; overflow-wrap: anywhere; }
+.backup-result.is-error { border-color: var(--danger-border); background: var(--danger-bg); color: var(--danger-text); }
+.json-box { margin-top: 10px; }
+.json-box textarea { width: 100%; min-height: 120px; max-height: 220px; padding: 10px 12px; border: 1.5px solid var(--line-strong); border-radius: 12px; background: var(--panel-2); color: var(--ink); font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; line-height: 1.45; white-space: pre; overflow: auto; }
+
+/* ───────── 기록 상세 ───────── */
+#records-detail-view { display: flex; flex-direction: column; gap: 12px; }
+.detail-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.btn-back { padding: 0 14px 0 8px; }
+.autosave-note { font-size: 12.5px; color: var(--ink-2); }
+.autosave-note.is-flash { color: var(--ok); font-weight: 700; }
+.detail-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.detail-head input[type="date"] { width: auto; min-height: 44px; padding: 8px 10px; font-size: 14.5px; }
+.detail-name { margin: 10px 0 12px; font-size: 24px; line-height: 1.28; font-weight: 700; overflow-wrap: anywhere; }
+.stat-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--panel-2);
+}
+.stat-k { font-size: 12px; font-weight: 600; color: var(--ink-2); }
+.stat-v { display: inline-flex; align-items: center; gap: 3px; font-size: 18px; font-weight: 700; color: var(--ink); white-space: nowrap; }
+.stat-v .glyph { width: 15px; height: 15px; color: var(--copper-text); }
+.detail-card .field { margin-top: 14px; }
+
+/* 타임라인 */
+.timeline { margin-top: 4px; }
+.tl-rail {
+  position: relative;
+  display: flex;
+  height: 22px;
+  margin: 16px 4px 0;
+  border: 1px solid var(--line-strong);
+  border-radius: 11px;
+  background: var(--track);
+}
+.tl-seg { height: 100%; }
+.tl-seg:first-child { border-radius: 10px 0 0 10px; }
+.tl-seg:last-of-type { border-radius: 0 10px 10px 0; }
+.tl-seg:only-of-type { border-radius: 10px; }
+.seg-dry { background: var(--tl-dry); }
+.seg-maillard { background: var(--tl-maillard); }
+.seg-develop { background: var(--tl-develop); }
+.seg-none { background: transparent; }
+.timeline-empty .tl-rail { border-style: dashed; }
+.tl-mark {
+  position: absolute;
+  top: -7px;
+  width: 2px;
+  height: 34px;
+  margin-left: -1px;
+  border-radius: 1px;
+  background: var(--ink);
+  opacity: .6;
+  pointer-events: auto;
+}
+.tl-mark::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -5px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--copper);
+  border: 2px solid var(--panel);
+  transform: translateX(-50%);
+  box-shadow: 0 0 0 1px var(--copper-deep);
+}
+.tl-mark.mark-drop::after { background: var(--ink); box-shadow: 0 0 0 1px var(--ink-2); }
+.timer-track .tl-mark::after { border-color: var(--panel); }
+.tl-axis { display: flex; justify-content: space-between; margin-top: 6px; padding: 0 2px; font-size: 12px; color: var(--ink-2); }
+.tl-legend { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 8px 0 0; padding: 0; list-style: none; font-size: 12.5px; color: var(--ink-2); }
+.tl-legend i { display: inline-block; width: 10px; height: 10px; margin-right: 5px; border-radius: 3px; vertical-align: -1px; }
+.dot-dry { background: var(--tl-dry); }
+.dot-maillard { background: var(--tl-maillard); }
+.dot-develop { background: var(--tl-develop); }
+
+.ev-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
+.ev-item { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.ev-item label { font-size: 12.5px; font-weight: 700; color: var(--ink-2); }
+.ev-field { display: flex; align-items: center; gap: 4px; }
+.ev-input { flex: 1; min-width: 0; padding: 8px 6px; text-align: center; font-weight: 700; }
+
+/* 커핑 */
+.cupping-rows { display: flex; flex-direction: column; gap: 12px; margin-top: 12px; }
+.cup-row { display: flex; flex-direction: column; gap: 5px; }
+.cup-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.cup-label { font-size: 15px; font-weight: 700; color: var(--ink); }
+.cup-score { font-size: 13.5px; font-weight: 600; color: var(--ink-2); }
+.cup-bars { display: flex; gap: 5px; }
+.cup-seg {
+  flex: 1;
+  min-width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1.5px solid var(--line-strong);
+  border-radius: 8px;
+  background: var(--panel-2);
+  cursor: pointer;
+  transition: transform .08s ease, background-color .12s ease, border-color .12s ease;
+}
+.cup-seg:active { transform: scale(.95); }
+.cup-seg.is-on {
+  background: linear-gradient(180deg, var(--copper-2) 0%, var(--copper-deep) 100%);
+  border-color: var(--copper-deep);
+}
+.cup-seg.is-current {
+  box-shadow: 0 0 0 2px var(--panel), 0 0 0 4px var(--copper);
+}
+
+/* 향미 태그 */
+.tag-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.chip {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1.5px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--panel-2);
+  color: var(--ink);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform .08s ease, background-color .12s ease, color .12s ease;
+}
+.chip:active { transform: scale(.96); }
+.chip.is-on { background: var(--btn-primary); border-color: var(--btn-primary); color: var(--btn-primary-ink); }
+
+.confirm-row {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 14px;
+  border: 1px solid var(--danger-border);
+  border-radius: 12px;
+  background: var(--danger-bg);
+}
+.confirm-row p { margin: 0; font-size: 14.5px; font-weight: 600; line-height: 1.45; color: var(--ink); }
+
+/* ───────── 생두 ───────── */
+.bean-form { margin-bottom: 14px; }
+.form-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.bean-list { display: grid; grid-template-columns: 1fr; gap: 12px; }
+.bean-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--panel);
+  box-shadow: var(--shadow);
+}
+.bean-card.is-low { border-color: var(--copper); }
+.bean-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.bean-titles { min-width: 0; }
+.bean-name { margin: 0; font-size: 19px; line-height: 1.3; font-weight: 700; overflow-wrap: anywhere; }
+.bean-origin { margin: 2px 0 0; font-size: 13.5px; color: var(--ink-2); }
+.badge {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.badge-low { background: var(--badge-bg); color: var(--copper-text); border: 1px solid var(--copper); }
+.badge-out { background: var(--danger-bg); color: var(--danger-text); border: 1px solid var(--danger-border); }
+.bean-stock { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.stock-num { font-size: 31px; font-weight: 700; line-height: 1; white-space: nowrap; }
+.stock-num small { margin-left: 3px; font-size: 14px; font-weight: 600; color: var(--ink-2); }
+.quick-actions { display: flex; flex: 1; gap: 6px; min-width: 210px; }
+.bean-memo { margin: 0; font-size: 14px; color: var(--ink-2); line-height: 1.5; overflow-wrap: anywhere; }
+.bean-foot { display: flex; justify-content: flex-end; gap: 8px; margin-top: 2px; padding-top: 10px; border-top: 1px solid var(--line); }
+.bean-card .confirm-row { margin-top: 2px; }
+
+/* ───────── 투입 무게 빠른 칩 ───────── */
+.green-chips { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin-top: 6px; }
+.green-chips .chip { min-width: 0; padding: 0 4px; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 14.5px; font-weight: 700; }
+
+/* ───────── 배전도 카메라 측정 상자 ───────── */
+.meter-box { margin-top: 14px; padding: 12px; border: 1px dashed var(--line-strong); border-radius: 12px; background: var(--panel-2); display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.meter-box .hint { margin: 0; }
+.meter-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; }
+.meter-actions .btn-block { flex: 1 1 100%; }
+.meter-actions .btn-text { padding: 0 8px; min-height: 44px; }
+.measured-line { margin: 0; font-size: 13.5px; color: var(--ink); line-height: 1.5; display: flex; align-items: center; flex-wrap: wrap; gap: 4px 6px; }
+.measured-line.is-empty { display: block; color: var(--ink-2); }
+.measured-line b { font-size: 15px; color: var(--copper-text); }
+.measured-dot { display: inline-block; width: 16px; height: 16px; flex: none; border-radius: 50%; border: 1px solid var(--line-strong); }
+.measured-hex { font-size: 12.5px; color: var(--ink-2); }
+.measured-others { margin: 0; font-size: 12.5px; color: var(--ink-2); line-height: 1.45; }
+
+/* ───────── 시트·측정 모달 ───────── */
+body.modal-open { overflow: hidden; }
+.modal { position: fixed; inset: 0; z-index: 140; display: flex; align-items: flex-end; justify-content: center; }
+.modal.is-top { z-index: 150; }
+.modal-backdrop { position: absolute; inset: 0; background: rgba(14, 10, 7, .66); }
+.modal-sheet { position: relative; width: 100%; max-width: 520px; max-height: 93vh; max-height: 93dvh; display: flex; flex-direction: column; background: var(--panel); border: 1px solid var(--line-strong); border-radius: 20px 20px 0 0; box-shadow: 0 -10px 34px rgba(0, 0, 0, .38); overflow: hidden; }
+@media (min-width: 640px) {
+  .modal { align-items: center; padding: 20px; }
+  .modal-sheet { border-radius: 20px; }
+}
+.modal-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 10px 8px 18px; border-bottom: 1px solid var(--line); flex: none; }
+.modal-title { margin: 0; font-size: 18.5px; line-height: 1.3; }
+.modal-body { padding: 14px 16px calc(18px + env(safe-area-inset-bottom)); overflow-y: auto; -webkit-overflow-scrolling: touch; min-width: 0; }
+.modal-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.modal-state > .hint { margin: 0; }
+.meter-loading { margin: 0; font-size: 14px; color: var(--ink-2); }
+.meter-stage { display: flex; justify-content: center; margin-top: 10px; }
+.meter-stage-inner { position: relative; max-width: 100%; border-radius: 12px; overflow: hidden; background: #120D0A; touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; }
+.meter-stage-inner:active { cursor: grabbing; }
+.meter-canvas { display: block; width: 100%; height: 100%; }
+.meter-svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.meter-tag { position: absolute; pointer-events: none; font-size: 11px; font-weight: 700; line-height: 1.2; padding: 3px 7px; border-radius: 999px; background: rgba(18, 13, 10, .66); color: #FFF7EE; white-space: nowrap; }
+.meter-tag-white { top: 3%; left: 50%; transform: translateX(-50%); }
+.meter-tag-bean { left: 50%; top: 50%; transform: translate(-50%, -50%); background: rgba(184, 100, 32, .86); }
+.meter-drag-hint { margin: 8px 0 0; }
+.meter-r-field { margin-top: 8px; }
+.meter-r-field label { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+#meter-r { width: 100%; min-height: 44px; margin: 0; accent-color: var(--copper); }
+.meter-result { margin-top: 12px; padding: 12px; border: 1px solid var(--line-strong); border-radius: 12px; background: var(--panel-2); display: flex; flex-direction: column; gap: 8px; }
+.meter-result-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.meter-k { display: block; font-size: 12.5px; font-weight: 700; color: var(--ink-2); }
+.meter-level-chip { margin-top: 4px; font-size: 15px; padding: 5px 12px 5px 9px; }
+.meter-swatch { display: inline-flex; align-items: center; gap: 6px; font-size: 13.5px; font-weight: 700; color: var(--ink-2); }
+.meter-swatch-dot { display: inline-block; width: 28px; height: 28px; border-radius: 8px; border: 1px solid var(--line-strong); background: #8a6a4a; }
+.meter-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.meter-stat { display: flex; flex-direction: column; gap: 1px; min-width: 0; padding: 7px 8px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); }
+.meter-stat span { font-size: 11.5px; font-weight: 600; color: var(--ink-2); line-height: 1.3; }
+.meter-stat b { font-size: 15px; font-weight: 700; color: var(--ink); line-height: 1.3; overflow-wrap: anywhere; }
+.meter-note { margin: 0; font-size: 13px; color: var(--ink-2); line-height: 1.5; }
+.meter-warn { margin: 0; padding: 8px 10px; border-radius: 9px; border: 1px solid var(--danger-border); background: var(--danger-bg); color: var(--danger-text); font-size: 13px; font-weight: 700; line-height: 1.45; }
+
+/* ───────── A4 보정 시트 ───────── */
+.sheet-note { margin: 0 0 10px; font-size: 13px; color: var(--ink-2); line-height: 1.5; }
+.sheet-preview { position: relative; width: 100%; aspect-ratio: 210 / 297; overflow: hidden; border: 1px solid var(--line-strong); border-radius: 10px; background: #FFFFFF; }
+.a4-sheet { position: absolute; top: 0; left: 0; width: 210mm; height: 297mm; background: #FFFFFF; color: #1E1610; font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Noto Sans KR', 'Noto Sans CJK KR', 'Apple SD Gothic Neo', sans-serif; transform-origin: top left; transform: scale(var(--sheet-scale, 1)); line-height: 1.3; }
+.a4-title { position: absolute; top: 13mm; left: 8mm; right: 8mm; text-align: center; font-family: 'Hahmlet', 'Noto Serif CJK KR', Georgia, serif; font-size: 5.2mm; font-weight: 700; letter-spacing: -0.01em; }
+.a4-sub { position: absolute; top: 22.5mm; left: 8mm; right: 8mm; text-align: center; font-size: 3.1mm; color: #5B4B41; }
+.a4-howto { position: absolute; top: 32.5mm; left: 8mm; right: 8mm; text-align: center; font-size: 3.5mm; font-weight: 700; color: #9C5119; }
+.a4-frame { position: absolute; left: 30mm; top: 44mm; width: 150mm; height: 150mm; border: 0.35mm dashed #B7A895; }
+.a4-corner { position: absolute; width: 16mm; height: 16mm; border: 0 solid #1E1610; }
+.a4-c-tl { left: -1.6mm; top: -1.6mm; border-left-width: 2mm; border-top-width: 2mm; }
+.a4-c-tr { right: -1.6mm; top: -1.6mm; border-right-width: 2mm; border-top-width: 2mm; }
+.a4-c-bl { left: -1.6mm; bottom: -1.6mm; border-left-width: 2mm; border-bottom-width: 2mm; }
+.a4-c-br { right: -1.6mm; bottom: -1.6mm; border-right-width: 2mm; border-bottom-width: 2mm; }
+.a4-ref { position: absolute; font-size: 3.4mm; font-weight: 700; color: #6B594D; white-space: nowrap; }
+.a4-ref-top { top: 11mm; left: 50%; transform: translateX(-50%); }
+.a4-ref-bottom { bottom: 11mm; left: 50%; transform: translateX(-50%); }
+.a4-ref-left { left: 14mm; top: 50%; transform: translateY(-50%); writing-mode: vertical-rl; text-orientation: upright; letter-spacing: .1em; }
+.a4-ref-right { right: 14mm; top: 50%; transform: translateY(-50%); writing-mode: vertical-rl; text-orientation: upright; letter-spacing: .1em; }
+.a4-circle { position: absolute; left: 35mm; top: 35mm; width: 80mm; height: 80mm; box-sizing: border-box; padding: 6mm; border-radius: 50%; border: 0.7mm solid #B86420; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+.a4-circle-t { font-size: 4.3mm; font-weight: 700; line-height: 1.35; }
+.a4-circle-s { margin-top: 2mm; font-size: 3.2mm; color: #5B4B41; line-height: 1.4; }
+.a4-patches { position: absolute; left: 30mm; top: 202mm; width: 150mm; display: flex; justify-content: center; align-items: flex-start; gap: 16mm; }
+.a4-patch-item { display: flex; flex-direction: column; align-items: center; }
+.a4-patch { width: 17mm; height: 17mm; border-radius: 2mm; border: 0.3mm solid #8C7A68; }
+.a4-patch-gray { background: #767676; }
+.a4-patch-brown { background: #3A2317; }
+.a4-patch-label { margin-top: 1.6mm; font-size: 3.1mm; font-weight: 600; color: #3D2F26; text-align: center; line-height: 1.35; }
+.a4-patch-label span { font-size: 2.7mm; font-weight: 500; color: #6B594D; }
+.a4-steps { position: absolute; left: 12mm; right: 12mm; top: 240mm; display: flex; flex-wrap: wrap; justify-content: center; gap: 1.5mm 6mm; font-size: 3.2mm; font-weight: 600; color: #3D2F26; }
+.a4-foot { position: absolute; left: 0; right: 0; bottom: 11mm; text-align: center; font-size: 2.8mm; color: #8C7A68; }
+
+@media print {
+  @page { size: A4 portrait; margin: 0; }
+  html, body { background: #FFFFFF !important; }
+  body > *:not(#sheet-modal) { display: none !important; }
+  body.modal-open { overflow: visible; }
+  #sheet-modal:not([hidden]) { position: static !important; display: block !important; padding: 0 !important; }
+  #sheet-modal .modal-backdrop,
+  #sheet-modal .modal-head,
+  #sheet-modal .sheet-note,
+  #sheet-modal .modal-actions { display: none !important; }
+  #sheet-modal .modal-sheet { position: static; display: block; width: auto; max-width: none; max-height: none; border: none; border-radius: 0; box-shadow: none; background: #FFFFFF; overflow: visible; }
+  #sheet-modal .modal-body { padding: 0 !important; overflow: visible !important; }
+  #sheet-modal .sheet-preview { width: 210mm; height: 297mm; aspect-ratio: auto; border: none; border-radius: 0; overflow: visible; }
+  #sheet-modal .a4-sheet { position: static !important; transform: none !important; }
+}
+
+/* ───────── 토스트 ───────── */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(18px + env(safe-area-inset-bottom));
+  z-index: 100;
+  max-width: calc(100vw - 32px);
+  padding: 11px 16px;
+  border-radius: 16px;
+  background: var(--toast-bg);
+  color: var(--toast-ink);
+  font-size: 14.5px;
+  font-weight: 600;
+  text-align: center;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .25);
+  opacity: 0;
+  transform: translate(-50%, 12px);
+  pointer-events: none;
+  transition: opacity .18s ease, transform .18s ease;
+}
+.toast.is-show { opacity: 1; transform: translate(-50%, 0); }
+
+/* ───────── 넓은 화면 ───────── */
+@media (min-width: 920px) {
+  .timer-layout { display: grid; grid-template-columns: 1.06fr .94fr; align-items: start; gap: 16px; }
+  .timer-col { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+  .plate { padding: 18px; }
+  .plate.riveted { padding: 22px 20px 20px; }
+  .roast-list { grid-template-columns: 1fr 1fr; }
+  .bean-list { grid-template-columns: 1fr 1fr; }
+  .empty { grid-column: 1 / -1; }
+  .section-head { margin-top: 6px; }
+}
+@media (min-width: 700px) and (max-width: 919px) {
+  .roast-list { grid-template-columns: 1fr 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: .001ms !important; animation-duration: .001ms !important; }
+  html { scroll-behavior: auto; }
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <svg class="glyph brand-glyph" aria-hidden="true"><use href="#glyph-flame"></use></svg>
+    <h1>홈로스팅 노트</h1>
+  </header>
+
+  <div class="tabbar">
+    <nav class="tabs" role="tablist" aria-label="홈로스팅 노트 화면">
+      <button type="button" class="tab is-active" id="tab-timer" role="tab" aria-selected="true" aria-controls="panel-timer" data-act="switch-tab" data-tab="timer" tabindex="0">
+        <svg class="glyph" aria-hidden="true"><use href="#glyph-timer"></use></svg><span>타이머</span>
+      </button>
+      <button type="button" class="tab" id="tab-records" role="tab" aria-selected="false" aria-controls="panel-records" data-act="switch-tab" data-tab="records" tabindex="-1">
+        <svg class="glyph" aria-hidden="true"><use href="#glyph-book"></use></svg><span>기록</span>
+      </button>
+      <button type="button" class="tab" id="tab-beans" role="tab" aria-selected="false" aria-controls="panel-beans" data-act="switch-tab" data-tab="beans" tabindex="-1">
+        <svg class="glyph" aria-hidden="true"><use href="#glyph-leaf"></use></svg><span>생두</span>
+      </button>
+    </nav>
+  </div>
+
+  <main>
+    <!-- ═══════════ 타이머 ═══════════ -->
+    <section id="panel-timer" class="panel" role="tabpanel" aria-labelledby="tab-timer">
+      <div id="timer-banner" class="saved-banner" hidden>
+        <svg class="glyph" aria-hidden="true"><use href="#glyph-check-circle"></use></svg>
+        <div class="saved-text"><strong id="banner-title">배전 기록에 저장했어요</strong><span id="banner-sub"></span></div>
+        <button type="button" class="btn btn-ghost btn-sm" data-act="view-saved">기록 보기</button>
+        <button type="button" class="icon-btn" data-act="dismiss-banner" aria-label="알림 닫기"><svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg></button>
+      </div>
+
+      <div class="timer-layout">
+        <div class="timer-col timer-col-main">
+          <div class="gauge riveted order-gauge">
+            <div class="gauge-bezel">
+              <div class="dial">
+                <div class="dial-label"><svg class="glyph" aria-hidden="true"><use href="#glyph-timer"></use></svg>배전 시간</div>
+                <div class="clock mono" id="clock-text" role="timer" aria-live="off">00:00.0</div>
+                <div class="dial-state" id="clock-state">시작을 누르면 시간이 흐릅니다</div>
+                <div class="dial-ticks" aria-hidden="true"></div>
+              </div>
+            </div>
+            <div class="gauge-controls">
+              <button type="button" class="btn btn-primary btn-clock" id="btn-start" data-act="start-pause">
+                <svg class="glyph" aria-hidden="true"><use href="#glyph-play"></use></svg><span id="btn-start-label">시작</span>
+              </button>
+              <button type="button" class="btn btn-ghost btn-clock btn-reset" id="btn-reset" data-act="reset-ask">
+                <svg class="glyph" aria-hidden="true"><use href="#glyph-rotate-ccw"></use></svg><span>초기화</span>
+              </button>
+            </div>
+            <div class="reset-confirm" id="reset-confirm" hidden>
+              <p>타이머와 기록한 구간을 모두 지울까요?</p>
+              <div class="confirm-actions">
+                <button type="button" class="btn btn-danger btn-sm" data-act="reset-confirm">초기화</button>
+                <button type="button" class="btn btn-ghost btn-sm" data-act="reset-cancel">취소</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="plate dtr-plate order-dtr">
+            <div class="dtr-head">
+              <div class="dtr-title">
+                <h2 class="plate-title">DTR <span class="plate-title-sub">디벨롭먼트 비율</span></h2>
+                <p class="hint">(배출 − 1팝 시작) ÷ 배출 × 100</p>
+              </div>
+              <div class="dtr-value mono" id="dtr-value">—</div>
+            </div>
+            <div class="dtr-sub" id="dtr-sub">1팝 시작과 배출을 기록하면 계산됩니다</div>
+            <div id="timer-track" class="timer-track" hidden></div>
+          </div>
+
+          <div class="plate order-phases">
+            <h2 class="plate-title">구간 기록</h2>
+            <p class="hint">로스팅 중 소리가 나거나 색이 변하는 순간, 버튼을 한 번 누르세요.</p>
+            <div id="phase-list" class="phase-list"></div>
+          </div>
+        </div>
+
+        <div class="timer-col timer-col-side">
+          <div class="plate order-prep">
+            <h2 class="plate-title">배전 준비</h2>
+            <div class="field">
+              <label for="timer-bean">생두</label>
+              <div class="select-wrap">
+                <select id="timer-bean"></select>
+                <svg class="glyph select-chevron" aria-hidden="true"><use href="#glyph-chevron-down"></use></svg>
+              </div>
+              <p class="hint" id="bean-hint" hidden>저장된 생두가 없어요. <button type="button" class="link-btn" data-act="goto-beans">생두 탭에서 추가</button>하거나 ‘직접 입력’을 골라 주세요.</p>
+              <input type="text" id="timer-custom-name" placeholder="생두 이름 (예: 케냐 AA)" autocomplete="off" hidden>
+            </div>
+            <div class="field">
+              <label for="timer-green">투입 무게</label>
+              <div class="input-unit"><input type="number" id="timer-green" inputmode="numeric" min="0" step="1" placeholder="360"><span>g</span></div>
+              <div class="chip-select green-chips" id="timer-green-chips" role="group" aria-label="빠른 투입 무게">
+                <button type="button" class="chip" data-act="set-green" data-grams="200" aria-pressed="false">200g</button>
+                <button type="button" class="chip is-on" data-act="set-green" data-grams="360" aria-pressed="true">360g</button>
+                <button type="button" class="chip" data-act="set-green" data-grams="400" aria-pressed="false">400g</button>
+                <button type="button" class="chip" data-act="set-green" data-grams="500" aria-pressed="false">500g</button>
+              </div>
+              <p class="hint">기본은 디게싱 용기에 딱 맞는 360g이에요. 마지막에 넣은 무게는 이 화면에 머무는 동안 기억합니다.</p>
+            </div>
+          </div>
+
+          <div class="plate order-after">
+            <h2 class="plate-title">배출 후 정리</h2>
+            <p class="hint">배출을 기록한 뒤 무게와 배전도를 남겨 주세요.</p>
+            <div class="field-row">
+              <div class="field">
+                <label for="timer-roasted">배출 무게</label>
+                <div class="input-unit"><input type="number" id="timer-roasted" inputmode="numeric" min="0" step="1" placeholder="172"><span>g</span></div>
+              </div>
+              <div class="field">
+                <label for="timer-date">배전 날짜</label>
+                <input type="date" id="timer-date">
+              </div>
+            </div>
+            <div class="loss-readout" id="loss-readout">수분 손실률 <b class="mono">—</b></div>
+            <div class="field">
+              <span class="label-text" id="level-label-timer">배전도</span>
+              <div class="level-bar" id="level-bar-timer" role="radiogroup" aria-labelledby="level-label-timer"></div>
+              <p class="level-current" id="level-current-timer">미디엄</p>
+              <p class="hint">왼쪽(라이트)에서 오른쪽(다크)으로 갈수록 진하게 볶은 것입니다.</p>
+            </div>
+            <div class="meter-box" id="timer-meter">
+              <span class="label-text">카메라로 배전도 재기 <span class="optional">(선택)</span></span>
+              <p class="hint">A4 시트 위에 원두를 펴고 찍으면 폰 안에서만 색을 계산해 배전도를 추천해요. 사진은 저장되지 않습니다.</p>
+              <div class="meter-actions">
+                <button type="button" class="btn btn-ghost btn-block" id="btn-meter-timer" data-act="meter-start" data-target="timer">📷 카메라로 배전도 측정</button>
+                <button type="button" class="btn btn-text btn-sm" id="btn-sheet-timer" data-act="sheet-open">A4 보정 시트 출력</button>
+              </div>
+              <p class="measured-line" id="meter-saved-timer" hidden></p>
+            </div>
+            <div class="field">
+              <label for="timer-memo">메모 <span class="optional">(선택)</span></label>
+              <textarea id="timer-memo" rows="2" placeholder="향, 소리, 화력 등 기억할 것"></textarea>
+            </div>
+            <label class="check-row" id="deduct-row">
+              <input type="checkbox" id="deduct-check" checked>
+              <span class="check-box" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#glyph-check"></use></svg></span>
+              <span id="deduct-text">저장할 때 생두 재고에서 차감</span>
+            </label>
+            <p class="form-error" id="timer-error" role="alert" hidden></p>
+            <button type="button" class="btn btn-primary btn-block btn-save" id="btn-save" data-act="save-roast">
+              <svg class="glyph" aria-hidden="true"><use href="#glyph-book"></use></svg><span>배전 기록에 저장</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════ 기록 ═══════════ -->
+    <section id="panel-records" class="panel" role="tabpanel" aria-labelledby="tab-records" hidden>
+      <div id="records-list-view">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">배전 기록</h2>
+            <p class="section-sub" id="records-count">아직 없음</p>
+          </div>
+          <button type="button" class="btn btn-ghost" data-act="goto-timer">
+            <svg class="glyph" aria-hidden="true"><use href="#glyph-plus"></use></svg>새 배전
+          </button>
+        </div>
+        <p class="store-line" id="store-line"></p>
+
+        <div id="records-empty" class="empty" hidden>
+          <svg class="glyph empty-glyph" aria-hidden="true"><use href="#glyph-book"></use></svg>
+          <h3>아직 배전 기록이 없어요</h3>
+          <p>타이머로 배전을 기록하거나, 예시 데이터를 채워 먼저 둘러보세요. 예시는 언제든 비울 수 있습니다.</p>
+          <div class="empty-actions">
+            <button type="button" class="btn btn-primary" data-act="goto-timer"><svg class="glyph" aria-hidden="true"><use href="#glyph-play"></use></svg>타이머로 배전 시작</button>
+            <button type="button" class="btn btn-ghost" data-act="seed-examples">예시 데이터 채우기</button>
+          </div>
+        </div>
+
+        <div id="roast-list" class="roast-list"></div>
+        <div id="clear-sample-records" class="sample-actions" hidden></div>
+
+        <div class="plate backup-plate" id="backup-plate">
+          <h3 class="plate-title">백업 · 기기 간 합치기</h3>
+          <p class="hint">피클 앱과 이 기기 브라우저는 기록을 따로 저장해요. JSON으로 내보낸 파일을 다른 쪽에서 가져오면 <b>기존 기록은 그대로 두고</b> 새 기록만 더하거나 최신 기록으로 골라 합칩니다.</p>
+          <div class="backup-actions">
+            <button type="button" class="btn btn-ghost" id="btn-export-json" data-act="export-json">기록 내보내기 (JSON)</button>
+            <button type="button" class="btn btn-ghost" id="btn-import-json" data-act="import-json">기록 가져오기 (병합)</button>
+            <button type="button" class="btn btn-text btn-sm" id="btn-copy-json" data-act="copy-json">JSON 텍스트 복사</button>
+          </div>
+          <input type="file" id="import-file" accept=".json,application/json" hidden>
+          <div id="import-result" class="backup-result" role="status" aria-live="polite" hidden></div>
+          <div id="json-box" class="json-box" hidden>
+            <textarea id="json-text" readonly aria-label="백업 JSON 텍스트"></textarea>
+          </div>
+        </div>
+      </div>
+      <div id="records-detail-view" hidden></div>
+    </section>
+
+    <!-- ═══════════ 생두 ═══════════ -->
+    <section id="panel-beans" class="panel" role="tabpanel" aria-labelledby="tab-beans" hidden>
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">생두 재고</h2>
+          <p class="section-sub" id="beans-summary">등록된 생두 없음</p>
+        </div>
+        <button type="button" class="btn btn-primary" data-act="bean-add">
+          <svg class="glyph" aria-hidden="true"><use href="#glyph-plus"></use></svg>생두 추가
+        </button>
+      </div>
+
+      <div class="plate bean-form" id="bean-form" hidden>
+        <h3 class="plate-title" id="bean-form-title">새 생두</h3>
+        <div class="field">
+          <label for="bean-name">이름 <span class="req">필수</span></label>
+          <input type="text" id="bean-name" placeholder="예: 에티오피아 예가체프" autocomplete="off" maxlength="60">
+        </div>
+        <div class="field">
+          <label for="bean-origin">산지 <span class="optional">(선택)</span></label>
+          <input type="text" id="bean-origin" placeholder="예: 에티오피아 구지" autocomplete="off" maxlength="60">
+        </div>
+        <div class="field">
+          <span class="label-text" id="bean-process-label">가공방식</span>
+          <div class="chip-select tag-chips" id="bean-process" role="radiogroup" aria-labelledby="bean-process-label">
+            <button type="button" class="chip" role="radio" aria-checked="true" data-act="set-process" data-process="washed">워시드</button>
+            <button type="button" class="chip" role="radio" aria-checked="false" data-act="set-process" data-process="natural">내추럴</button>
+            <button type="button" class="chip" role="radio" aria-checked="false" data-act="set-process" data-process="honey">허니</button>
+            <button type="button" class="chip" role="radio" aria-checked="false" data-act="set-process" data-process="other">기타</button>
+          </div>
+        </div>
+        <div class="field">
+          <label for="bean-weight">보유 무게</label>
+          <div class="input-unit"><input type="number" id="bean-weight" inputmode="numeric" min="0" step="1" placeholder="1000"><span>g</span></div>
+        </div>
+        <div class="field">
+          <label for="bean-memo">메모 <span class="optional">(선택)</span></label>
+          <textarea id="bean-memo" rows="2" placeholder="향, 잘 맞는 배전도, 쓸 용도…"></textarea>
+        </div>
+        <p class="form-error" id="bean-form-error" role="alert" hidden></p>
+        <div class="form-actions">
+          <button type="button" class="btn btn-primary" data-act="bean-form-save">저장</button>
+          <button type="button" class="btn btn-ghost" data-act="bean-form-cancel">취소</button>
+        </div>
+      </div>
+
+      <div id="beans-empty" class="empty" hidden>
+        <svg class="glyph empty-glyph" aria-hidden="true"><use href="#glyph-leaf"></use></svg>
+        <h3>등록한 생두가 없어요</h3>
+        <p>생두를 등록해 두면 배전을 저장할 때마다 재고가 줄어들고, 200 g 이하로 남으면 소진 임박을 알려줍니다.</p>
+        <div class="empty-actions">
+          <button type="button" class="btn btn-primary" data-act="bean-add"><svg class="glyph" aria-hidden="true"><use href="#glyph-plus"></use></svg>생두 추가</button>
+          <button type="button" class="btn btn-ghost" data-act="seed-examples">예시 데이터 채우기</button>
+        </div>
+      </div>
+
+      <div id="bean-list" class="bean-list"></div>
+      <div id="clear-sample-beans" class="sample-actions" hidden></div>
+    </section>
+  </main>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<!-- 카메라 배전도 측정: 사진은 기기 안에서만 Canvas로 계산하고 어디에도 저장하지 않는다 -->
+<input type="file" id="meter-file-camera" accept="image/*" capture="environment" hidden>
+<input type="file" id="meter-file-gallery" accept="image/*" hidden>
+
+<div class="modal" id="meter-modal" hidden>
+  <div class="modal-backdrop" data-act="meter-close"></div>
+  <div class="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="meter-title">
+    <div class="modal-head">
+      <h2 class="modal-title" id="meter-title">카메라로 배전도 측정</h2>
+      <button type="button" class="icon-btn" data-act="meter-close" aria-label="닫기"><svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg></button>
+    </div>
+    <div class="modal-body">
+      <p class="meter-loading" id="meter-loading" hidden>사진을 불러오는 중…</p>
+      <p class="form-error" id="meter-error" role="alert" hidden></p>
+      <div class="modal-state" id="meter-intro">
+        <p class="hint" id="meter-intro-text">A4 보정 시트의 중앙 원에 원두 한 줌을 고르게 펴고, 굵은 네 모서리를 화면의 바깥 사각 링에 맞춰 찍어 주세요. 계산은 폰 안에서만 하고 사진은 저장하지 않아요.</p>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-primary" data-act="meter-pick" data-mode="camera">📷 사진 찍기</button>
+          <button type="button" class="btn btn-ghost" data-act="meter-pick" data-mode="gallery">앨범에서 고르기</button>
+          <button type="button" class="btn btn-text btn-sm" data-act="sheet-open">A4 보정 시트 보기</button>
+        </div>
+      </div>
+      <div id="meter-stage-wrap" hidden>
+        <p class="hint" id="meter-target-note"></p>
+        <div class="meter-stage" id="meter-stage">
+          <div class="meter-stage-inner" id="meter-stage-inner">
+            <canvas id="meter-canvas" class="meter-canvas"></canvas>
+            <svg id="meter-svg" class="meter-svg" aria-hidden="true"></svg>
+            <span class="meter-tag meter-tag-white" aria-hidden="true">흰 종이 기준</span>
+            <span class="meter-tag meter-tag-bean" id="meter-tag-bean" aria-hidden="true">원두</span>
+          </div>
+        </div>
+        <p class="hint meter-drag-hint">사진 위를 한 손가락으로 끌면 가이드가 옮겨지고, 아래 막대로 안쪽 원 크기를 맞출 수 있어요.</p>
+        <div class="field meter-r-field">
+          <label for="meter-r"><span>원두 측정 원 크기</span><span class="mono" id="meter-r-val">26%</span></label>
+          <input type="range" id="meter-r" min="10" max="42" step="1" value="26">
+        </div>
+        <div class="meter-result" id="meter-result">
+          <div class="meter-result-head">
+            <div>
+              <span class="meter-k">추천 배전도</span>
+              <div><span class="level-chip lv3 meter-level-chip" id="meter-level-chip"><i aria-hidden="true"></i><span id="meter-level-name">—</span></span></div>
+            </div>
+            <div class="meter-swatch">
+              <span class="meter-swatch-dot" id="meter-swatch-dot"></span>
+              <span class="mono" id="meter-hex">—</span>
+            </div>
+          </div>
+          <div class="meter-stats">
+            <div class="meter-stat"><span>보정 밝기 L*</span><b class="mono" id="meter-L">—</b></div>
+            <div class="meter-stat"><span>추정 Agtron<br>(참고용)</span><b class="mono" id="meter-agtron">—</b></div>
+            <div class="meter-stat"><span>원두 톤</span><b id="meter-tone">—</b></div>
+          </div>
+          <p class="meter-note">조명·카메라 편차가 있으니 참고용으로 쓰고, 아래 바에서 한 칸 맞춰 주세요.</p>
+          <p class="meter-warn" id="meter-warn" hidden></p>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-primary" id="meter-apply" data-act="meter-apply">이 값으로 적용</button>
+          <button type="button" class="btn btn-ghost" data-act="meter-pick" data-mode="camera">다시 찍기</button>
+          <button type="button" class="btn btn-ghost" data-act="meter-pick" data-mode="gallery">앨범</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal is-top" id="sheet-modal" hidden>
+  <div class="modal-backdrop" data-act="sheet-close"></div>
+  <div class="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+    <div class="modal-head">
+      <h2 class="modal-title" id="sheet-title">A4 보정 시트</h2>
+      <button type="button" class="icon-btn" data-act="sheet-close" aria-label="닫기"><svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg></button>
+    </div>
+    <div class="modal-body">
+      <p class="sheet-note">A4로 100% 크기로 인쇄한 뒤, 가운데 원(지름 8 cm)에 원두 한 줌을 고르게 펴고 굵은 네 모서리를 화면 가이드에 맞춰 찍으세요. 컴퓨터에서는 ‘인쇄하기’로 바로 뽑고, 휴대폰에서는 ‘이미지로 저장’을 눌러 저장한 뒤 인쇄하면 돼요.</p>
+      <div class="sheet-preview" id="sheet-preview">
+        <!-- A4 SHEET START -->
+        <div class="a4-sheet" id="a4-sheet">
+          <div class="a4-title">홈로스팅 노트 · 배전도 촬영 가이드 시트 (A4 100%)</div>
+          <div class="a4-sub">인쇄 설정: A4 · 배율 100%(실제 크기) — 가운데 원 지름 8 cm</div>
+          <div class="a4-howto">사진 찍을 때: 굵은 네 모서리를 화면 가이드의 바깥 사각 링 모서리에 맞추세요</div>
+          <div class="a4-frame">
+            <div class="a4-corner a4-c-tl"></div>
+            <div class="a4-corner a4-c-tr"></div>
+            <div class="a4-corner a4-c-bl"></div>
+            <div class="a4-corner a4-c-br"></div>
+            <div class="a4-ref a4-ref-top">흰 기준 영역 (그림자 없이 촬영)</div>
+            <div class="a4-ref a4-ref-bottom">흰 기준 영역 (그림자 없이 촬영)</div>
+            <div class="a4-ref a4-ref-left">흰 기준 영역 (그림자 없이 촬영)</div>
+            <div class="a4-ref a4-ref-right">흰 기준 영역 (그림자 없이 촬영)</div>
+            <div class="a4-circle">
+              <div class="a4-circle-t">여기에 원두 한 줌을 펴서 올리세요</div>
+              <div class="a4-circle-s">원두가 원 밖으로 나오지 않게<br>고르게 펴 주세요</div>
+            </div>
+          </div>
+          <div class="a4-patches">
+            <div class="a4-patch-item">
+              <div class="a4-patch a4-patch-gray"></div>
+              <div class="a4-patch-label">회색 18% 참고 패치</div>
+            </div>
+            <div class="a4-patch-item">
+              <div class="a4-patch a4-patch-brown"></div>
+              <div class="a4-patch-label">짙은 갈색 참고 패치<br><span>(다크 로스트 기준)</span></div>
+            </div>
+          </div>
+          <div class="a4-steps">
+            <span>① 흰 A4 그대로 100% 인쇄</span>
+            <span>② 중앙 원에 원두 한 줌 고르게 펴기</span>
+            <span>③ 굵은 네 모서리를 화면 가이드 링에 맞춰 촬영</span>
+            <span>④ 그림자 없는 밝은 곳에서</span>
+          </div>
+          <div class="a4-foot">홈로스팅 노트 · 배전도 촬영 가이드 시트 · A4 100%</div>
+        </div>
+        <!-- A4 SHEET END -->
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-primary" data-act="sheet-print">🖨 인쇄하기</button>
+        <button type="button" class="btn btn-ghost" data-act="sheet-save-image">이미지로 저장</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 스토어 예시 콘텐츠 원본. example_content.json 과 같은 값이며, 사용자가 ‘예시 데이터 채우기’를 누를 때만 저장소에 들어간다. -->
+<script type="application/json" id="example-data">
+{
+  "beans": [
+    {"id":"b1","name":"에티오피아 예가체프 코체레","origin":"에티오피아 구지","process":"washed","weight":1800,"memo":"레몬과 자스민 향. 가볍게 볶아 산미를 살리는 편이 좋았다."},
+    {"id":"b2","name":"콜롬비아 우일라 수프리모","origin":"콜롬비아 우일라","process":"washed","weight":950,"memo":"카라멜 단맛이 좋아 매일 마시는 원두로 쓴다."},
+    {"id":"b3","name":"브라질 세하도","origin":"브라질 미나스제라이스","process":"natural","weight":150,"memo":"묵직한 견과 향. 에스프레소 베이스로 좋다. 얼마 안 남아서 다음 생두도 알아봐야겠다."}
+  ],
+  "roasts": [
+    {"id":"r1","date":"2026-12-22","beanId":"b1","beanName":"에티오피아 예가체프 코체레","greenWeight":200,"roastedWeight":172,"roastLevel":2,"tp":92,"yellow":235,"firstCrack":478,"secondCrack":null,"drop":598,"cupping":{"acidity":4,"sweetness":4,"body":3,"bitterness":2,"clean":4},"tags":["과일","꽃","캐러멜"],"memo":"1팝 뒤 2분에 배출. 레몬 같은 산미와 꽃향이 또렷했다. 다음에는 조금 더 볶아 단맛을 살려보자.","measured_l":52.4,"measured_rgb":"#b5875a"},
+    {"id":"r2","date":"2026-12-19","beanId":"b2","beanName":"콜롬비아 우일라 수프리모","greenWeight":200,"roastedWeight":168,"roastLevel":3,"tp":104,"yellow":250,"firstCrack":492,"secondCrack":570,"drop":625,"cupping":{"acidity":3,"sweetness":5,"body":4,"bitterness":2,"clean":4},"tags":["캐러멜","견과","초콜릿"],"memo":"카라멜 향이 진하게 올라왔다. 우유를 넣어도 향이 살아 있었다.","measured_l":45.9,"measured_rgb":"#96683f"},
+    {"id":"r3","date":"2026-12-15","beanId":"b3","beanName":"브라질 세하도","greenWeight":250,"roastedWeight":207,"roastLevel":4,"tp":110,"yellow":262,"firstCrack":500,"secondCrack":585,"drop":648,"cupping":{"acidity":2,"sweetness":3,"body":5,"bitterness":4,"clean":3},"tags":["견과","초콜릿","스모키"],"memo":"2팝 초반에 배출. 묵직한 바디와 스모키한 여운이 남았다. 에스프레소로 좋았다.","measured_l":37.2,"measured_rgb":"#77502f"}
+  ]
+}
+</script>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ══════════════ 도우미 ══════════════ */
+  function $(sel, root) { return (root || document).querySelector(sel); }
+  function $all(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function pad2(n) { n = Number(n) || 0; return (n < 10 ? '0' : '') + n; }
+  function fmtNum(n) {
+    var x = Math.round(Number(n) || 0);
+    var s = String(Math.abs(x)).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return (x < 0 ? '-' : '') + s;
+  }
+  function round1(n) { return Math.round((Number(n) || 0) * 10) / 10; }
+  function fmtTime(sec) {
+    if (sec == null || sec === '' || isNaN(Number(sec))) return '—';
+    sec = Math.max(0, Math.round(Number(sec)));
+    return pad2(Math.floor(sec / 60)) + ':' + pad2(sec % 60);
+  }
+  function fmtClockMs(ms) {
+    ms = Math.max(0, Number(ms) || 0);
+    var m = Math.floor(ms / 60000);
+    var s = Math.floor((ms % 60000) / 1000);
+    var t = Math.floor((ms % 1000) / 100);
+    return pad2(m) + ':' + pad2(s) + '.' + t;
+  }
+  function fmtDateDots(d) { return String(d == null ? '' : d).replace(/-/g, '.'); }
+  function fmtPct(v) {
+    if (v == null || isNaN(Number(v))) return '—';
+    return (Math.round(Number(v) * 10) / 10).toFixed(1) + '%';
+  }
+  function fmtRating(v) {
+    if (v == null || isNaN(Number(v))) return '—';
+    return (Math.round(Number(v) * 10) / 10).toFixed(1);
+  }
+  function parseWeight(raw) {
+    var s = String(raw == null ? '' : raw).trim();
+    if (s === '') return NaN;
+    if (!/^\d+(\.\d+)?$/.test(s)) return NaN;
+    var n = parseFloat(s);
+    if (isNaN(n) || n < 0) return NaN;
+    return Math.min(100000, round1(n));
+  }
+  function parseTimeInput(str) {
+    if (str == null) return null;
+    var s = String(str).trim().replace(/\s+/g, '');
+    if (!s) return null;
+    if (s.indexOf(':') >= 0) {
+      var parts = s.split(':');
+      if (parts.length !== 2) return null;
+      if (!/^\d+$/.test(parts[0]) || !/^\d{1,2}$/.test(parts[1])) return null;
+      var mm = parseInt(parts[0], 10);
+      var ss = parseInt(parts[1], 10);
+      if (ss >= 60) return null;
+      return mm * 60 + ss;
+    }
+    if (!/^\d+$/.test(s)) return null;
+    return parseInt(s, 10);
+  }
+  function todayStr() {
+    var d = new Date();
+    return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+  }
+  function buzz(ms) {
+    try { if (typeof navigator !== 'undefined' && navigator.vibrate) navigator.vibrate(ms || 12); } catch (e) {}
+  }
+  function focusEl(sel) { try { var el = $(sel); if (el) el.focus(); } catch (e) {} }
+
+  /* ══════════════ 저장소 (피클 미니앱 = 피클 저장소 · 일반 브라우저 = 이 기기 localStorage, 같은 스키마) ══════════════ */
+  var STORE_ENV = (function () {
+    var bridge = null;
+    try { if (typeof window !== 'undefined' && window.pickle) bridge = window.pickle; } catch (e) {}
+    var inPickle = !!bridge;
+    if (!inPickle) {
+      try { inPickle = /pickle/i.test((typeof navigator !== 'undefined' && navigator.userAgent) || ''); } catch (e) {}
+    }
+    var back = null;
+    if (bridge && typeof bridge.getItem === 'function' && typeof bridge.setItem === 'function') {
+      back = {
+        getItem: function (k) { return bridge.getItem(k); },
+        setItem: function (k, v) { bridge.setItem(k, v); },
+        removeItem: function (k) { if (typeof bridge.removeItem === 'function') bridge.removeItem(k); }
+      };
+    }
+    if (!back) {
+      try {
+        if (typeof window !== 'undefined' && window.localStorage) {
+          window.localStorage.setItem('__hr_probe', '1');
+          window.localStorage.removeItem('__hr_probe');
+          back = window.localStorage;
+        }
+      } catch (e) { back = null; }
+    }
+    if (!back) {
+      var mem = {};
+      back = {
+        getItem: function (k) { return Object.prototype.hasOwnProperty.call(mem, k) ? mem[k] : null; },
+        setItem: function (k, v) { mem[k] = String(v); },
+        removeItem: function (k) { delete mem[k]; }
+      };
+    }
+    return {
+      mode: inPickle ? 'pickle' : 'browser',
+      label: inPickle ? '피클 저장소' : '이 기기 브라우저',
+      getItem: function (k) { try { var v = back.getItem(k); return v == null ? null : String(v); } catch (e) { return null; } },
+      setItem: function (k, v) { try { back.setItem(k, String(v)); } catch (e) {} },
+      removeItem: function (k) { try { back.removeItem(k); } catch (e) {} }
+    };
+  })();
+
+  function lsGet(key, fallback) {
+    try { var raw = STORE_ENV.getItem(key); if (raw === null || raw === undefined) return fallback; return JSON.parse(raw); }
+    catch (e) { return fallback; }
+  }
+  function lsSet(key, val) { try { STORE_ENV.setItem(key, JSON.stringify(val)); } catch (e) {} }
+  function lsRemove(key) { try { STORE_ENV.removeItem(key); } catch (e) {} }
+  function lsHas(key) { try { return STORE_ENV.getItem(key) !== null; } catch (e) { return false; } }
+
+  var ss = (function () {
+    try { sessionStorage.setItem('__hr_t', '1'); sessionStorage.removeItem('__hr_t'); return sessionStorage; }
+    catch (e) { return null; }
+  })();
+  function ssGet(key, fallback) {
+    if (!ss) return fallback;
+    try { var raw = ss.getItem(key); return raw === null ? fallback : JSON.parse(raw); } catch (e) { return fallback; }
+  }
+  function ssSet(key, val) { if (!ss) return; try { ss.setItem(key, JSON.stringify(val)); } catch (e) {} }
+
+  /* ══════════════ 상수 ══════════════ */
+  var ROAST_LEVELS = [null, '라이트', '미디엄 라이트', '미디엄', '미디엄 다크', '다크'];
+  var PROCESS_KEYS = ['washed', 'natural', 'honey', 'other'];
+  var PROCESS_LABELS = { washed: '워시드', natural: '내추럴', honey: '허니', other: '기타' };
+  var PHASES = [
+    { key: 'tp', name: 'TP 터닝포인트', sub: '온도가 다시 오르는 때', glyph: 'flag' },
+    { key: 'yellow', name: '옐로우', sub: '색이 노랗게 도는 때', glyph: 'sun' },
+    { key: 'firstCrack', name: '1팝 시작', sub: '첫 크랙 소리', glyph: 'flame' },
+    { key: 'secondCrack', name: '2팝 시작', sub: '두 번째 크랙 소리', glyph: 'flame' },
+    { key: 'drop', name: '배출', sub: '드럼에서 꺼내는 때', glyph: 'coffee' }
+  ];
+  var CUPPING = [
+    { key: 'acidity', label: '산미' },
+    { key: 'sweetness', label: '단맛' },
+    { key: 'body', label: '바디' },
+    { key: 'bitterness', label: '쓴맛' },
+    { key: 'clean', label: '클린컵' }
+  ];
+  var FLAVOR_TAGS = ['초콜릿', '견과', '과일', '꽃', '캐러멜', '허브', '스모키'];
+  var EVENT_KEYS = ['tp', 'yellow', 'firstCrack', 'secondCrack', 'drop'];
+  var SAMPLE_ROAST_IDS = ['r1', 'r2', 'r3'];
+  var SAMPLE_BEAN_IDS = ['b1', 'b2', 'b3'];
+  var GREEN_CHIPS = [200, 360, 400, 500];
+  var DEFAULT_GREEN = '360';
+  var METER_DEF_R = 0.26;       /* 사진 짧은 변 대비 원두 원 반지름 (A4 시트 8cm 원 ÷ 15cm 프레임 ≈ 0.267, 여유 0.26) */
+  var METER_RING_OUTER = 0.015; /* 흰 종이 기준 링 바깥선 (사진 가장자리 여백) */
+  var METER_RING_INNER = 0.13;  /* 흰 종이 기준 링 안쪽선 */
+  var METER_RING_CORNER = 0.17; /* 모서리의 굵은 정렬 표시는 흰 기준에서 제외 */
+  var METER_TRIM = 0.10;        /* 상위 10% 유광·채프, 하위 10% 틈새 그림자 제외 */
+  var METER_MAX_SIDE = 720;     /* 분석용으로 줄일 사진 최대 변(px) */
+  var WHITE_TARGET_L = 95;
+  var WHITE_TARGET_Y = Math.pow((WHITE_TARGET_L + 16) / 116, 3); /* L*=95 중성 흰색의 선형 Y (Yn=1) */
+
+  function normGreen(raw) {
+    var s = String(raw == null ? '' : raw).trim();
+    return /^\d+(\.\d+)?$/.test(s) && parseFloat(s) > 0 ? s : DEFAULT_GREEN;
+  }
+  function normHex(v, fallback) {
+    return /^#[0-9a-fA-F]{6}$/.test(String(v == null ? '' : v)) ? String(v).toLowerCase() : (fallback || '#8a6a4a');
+  }
+  /* 받침 유무에 맞는 조사: 라이트→로, 미디엄→으로 */
+  function roParticle(name) {
+    var s = String(name == null ? '' : name).trim();
+    if (!s) return '로';
+    var c = s.charCodeAt(s.length - 1);
+    if (c < 0xAC00 || c > 0xD7A3) return '로';
+    return ((c - 0xAC00) % 28) > 0 ? '으로' : '로';
+  }
+
+  function phaseByKey(key) {
+    for (var i = 0; i < PHASES.length; i++) if (PHASES[i].key === key) return PHASES[i];
+    return { key: key, name: key, sub: '', glyph: 'flag' };
+  }
+  function emptyEvents() {
+    return { tp: null, yellow: null, firstCrack: null, secondCrack: null, drop: null };
+  }
+
+  /* ══════════════ 색 계산 (배전도 카메라 측정 · 순수 함수) ══════════════ */
+  var SRGB_LIN = (function () {
+    var lut = new Float64Array(256);
+    for (var i = 0; i < 256; i++) {
+      var c = i / 255;
+      lut[i] = c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+    }
+    return lut;
+  })();
+  var LIN_TO_SRGB_BYTE = (function () {
+    var lut = new Uint8Array(4097);
+    for (var i = 0; i <= 4096; i++) {
+      var v = i / 4096;
+      var s = v <= 0.0031308 ? v * 12.92 : 1.055 * Math.pow(v, 1 / 2.4) - 0.055;
+      lut[i] = Math.max(0, Math.min(255, Math.round(s * 255)));
+    }
+    return lut;
+  })();
+  var LAB_EPS = 216 / 24389;  /* 0.008856… */
+  var LAB_K = 24389 / 27;     /* 903.3… */
+
+  function linToByte(lin) {
+    if (!(lin > 0)) return 0;
+    if (lin >= 1) return 255;
+    return LIN_TO_SRGB_BYTE[Math.round(lin * 4096)];
+  }
+  function labF(t) { return t > LAB_EPS ? Math.cbrt(t) : (LAB_K * t + 16) / 116; }
+  function rgbToLab(r, g, b) {
+    var R = SRGB_LIN[Math.max(0, Math.min(255, Math.round(r)))];
+    var G = SRGB_LIN[Math.max(0, Math.min(255, Math.round(g)))];
+    var B = SRGB_LIN[Math.max(0, Math.min(255, Math.round(b)))];
+    var X = (0.4124564 * R + 0.3575761 * G + 0.1804375 * B) / 0.95047;
+    var Y = 0.2126729 * R + 0.7151522 * G + 0.0721750 * B;
+    var Z = (0.0193339 * R + 0.1191920 * G + 0.9503041 * B) / 1.08883;
+    var fx = labF(X), fy = labF(Y), fz = labF(Z);
+    return { L: 116 * fy - 16, a: 500 * (fx - fy), b: 200 * (fy - fz) };
+  }
+  function hexOfRgb(r, g, b) {
+    function h(v) { v = Math.max(0, Math.min(255, Math.round(Number(v) || 0))); return (v < 16 ? '0' : '') + v.toString(16); }
+    return '#' + h(r) + h(g) + h(b);
+  }
+  /* 추정 Agtron: 보정 밝기 L*에서 단순 직선 근사 (참고용) — L* 55 → 74, 48 → 63, 41 → 52, 34 → 40 */
+  function agtronFromL(L) {
+    return Math.max(10, Math.min(95, Math.round(1.6 * Number(L) - 14)));
+  }
+
+  /* L*와 갈색·따뜻한 톤(a*, b*)으로 5단계 배전도 추천 */
+  function classifyRoast(measuredL, a, b) {
+    var L = Math.max(0, Math.min(100, Number(measuredL)));
+    if (!isFinite(L)) L = 0;
+    a = Number(a) || 0; b = Number(b) || 0;
+    var level;
+    if (L >= 55) level = 1;        /* 라이트 */
+    else if (L >= 48) level = 2;   /* 미디엄 라이트 */
+    else if (L >= 41) level = 3;   /* 미디엄 */
+    else if (L >= 34) level = 4;   /* 미디엄 다크 */
+    else level = 5;                /* 다크 */
+    var chroma = Math.sqrt(a * a + b * b);
+    var hue = Math.atan2(b, a) * 180 / Math.PI;
+    if (hue < 0) hue += 360;
+    var tone = 'brown';
+    var note = '';
+    if (chroma < 2.5) {
+      tone = 'gray';
+      note = '원두 색이 거의 회색으로 보여요. 안쪽 원에 원두가 고르게 펴졌는지 확인해 주세요.';
+    } else if (hue < 15 || hue > 105) {
+      tone = 'odd';
+      note = '원두 색이 갈색·따뜻한 톤에서 벗어나 보여요. 흰 종이 기준을 다시 맞춰 찍어 보세요.';
+    } else if (hue >= 76 && a < 7) {
+      tone = 'greenish';
+      if (level > 1) level -= 1;
+      note = '초록빛이 도는 생두이거나 덜 볶은 색이에요. 한 단계 밝게 추천했어요.';
+    }
+    var est = agtronFromL(L);
+    return {
+      level: level,
+      levelName: ROAST_LEVELS[level],
+      agtronEst: est,
+      agtronLow: Math.max(5, est - 4),
+      agtronHigh: Math.min(99, est + 4),
+      tone: tone,
+      toneLabel: tone === 'brown' ? '따뜻한 갈색' : (tone === 'greenish' ? '초록빛' : (tone === 'gray' ? '회색' : '푸른·이상한 색')),
+      chroma: Math.round(chroma * 10) / 10,
+      hue: Math.round(hue),
+      note: note
+    };
+  }
+
+  function pixelsMedian(arr) {
+    arr.sort(function (x, y) { return x - y; });
+    var n = arr.length, m = n >> 1;
+    return (n % 2) ? arr[m] : (arr[m - 1] + arr[m]) / 2;
+  }
+
+  /*
+   * 사진 픽셀(imgData: {width, height, data})에서 배전도를 측정한다.
+   * 1) 바깥 흰 종이 링 픽셀의 채널별 중앙값 RGB → 목표 흰색(L*=95) 기준으로 노출·화이트밸런스 보정
+   * 2) 안쪽 원두 원 픽셀을 보정한 뒤 L* 기준 상·하위 10%를 떼어낸 트림 평균
+   * 3) 보정 밝기 L*와 갈색/따뜻한 톤으로 5단계 추천 + 추정 Agtron 대역
+   */
+  function analyzeRoastPixels(img, opts) {
+    opts = opts || {};
+    if (!img || !img.width || !img.height || !img.data) return { ok: false, error: 'no_image' };
+    var W = img.width, H = img.height, data = img.data;
+    var cx = opts.cx != null ? Number(opts.cx) : 0.5;
+    var cy = opts.cy != null ? Number(opts.cy) : 0.5;
+    var r = opts.r != null ? Number(opts.r) : METER_DEF_R;
+    if (!isFinite(cx)) cx = 0.5; if (!isFinite(cy)) cy = 0.5; if (!isFinite(r)) r = METER_DEF_R;
+    cx = Math.max(0.05, Math.min(0.95, cx)); cy = Math.max(0.05, Math.min(0.95, cy));
+    r = Math.max(0.04, Math.min(0.48, r));
+    var outer = opts.outer != null ? opts.outer : METER_RING_OUTER;
+    var inner = opts.inner != null ? opts.inner : METER_RING_INNER;
+    var corner = opts.corner != null ? opts.corner : METER_RING_CORNER;
+    var trim = opts.trim != null ? opts.trim : METER_TRIM;
+    var step = opts.ringStep != null ? opts.ringStep : 2;
+    step = Math.max(1, Math.round(step));
+
+    /* 1) 바깥 흰 종이 기준 링 */
+    var rr = [], gg = [], bb = [];
+    for (var y = 0; y < H; y += step) {
+      var v = (y + 0.5) / H;
+      if (v < outer || v > 1 - outer) continue;
+      var vIn = (v >= inner && v <= 1 - inner);
+      for (var x = 0; x < W; x += step) {
+        var u = (x + 0.5) / W;
+        if (u < outer || u > 1 - outer) continue;
+        var uIn = (u >= inner && u <= 1 - inner);
+        if (uIn && vIn) continue; /* 안쪽 프레임 안은 링이 아님 */
+        if ((u < corner || u > 1 - corner) && (v < corner || v > 1 - corner)) continue; /* 모서리 정렬 표시 제외 */
+        var i = (y * W + x) * 4;
+        rr.push(data[i]); gg.push(data[i + 1]); bb.push(data[i + 2]);
+      }
+    }
+    if (rr.length < 24) return { ok: false, error: 'too_few_white' };
+    var wR = pixelsMedian(rr), wG = pixelsMedian(gg), wB = pixelsMedian(bb);
+    var whiteL = rgbToLab(wR, wG, wB).L;
+    var gainR = WHITE_TARGET_Y / Math.max(SRGB_LIN[Math.round(wR)], 0.002);
+    var gainG = WHITE_TARGET_Y / Math.max(SRGB_LIN[Math.round(wG)], 0.002);
+    var gainB = WHITE_TARGET_Y / Math.max(SRGB_LIN[Math.round(wB)], 0.002);
+    gainR = Math.max(0.08, Math.min(12, gainR));
+    gainG = Math.max(0.08, Math.min(12, gainG));
+    gainB = Math.max(0.08, Math.min(12, gainB));
+
+    /* 2) 안쪽 원두 원: 보정 후 L* 트림 평균 */
+    var cxPx = cx * W, cyPx = cy * H;
+    var rad = r * Math.min(W, H), rad2 = rad * rad;
+    var x0 = Math.max(0, Math.floor(cxPx - rad)), x1 = Math.min(W - 1, Math.ceil(cxPx + rad));
+    var y0 = Math.max(0, Math.floor(cyPx - rad)), y1 = Math.min(H - 1, Math.ceil(cyPx + rad));
+    var Ls = [], Rs = [], Gs = [], Bs = [];
+    for (var yy = y0; yy <= y1; yy++) {
+      var dy = yy + 0.5 - cyPx;
+      for (var xx = x0; xx <= x1; xx++) {
+        var dx = xx + 0.5 - cxPx;
+        if (dx * dx + dy * dy > rad2) continue;
+        var j = (yy * W + xx) * 4;
+        var cR = linToByte(SRGB_LIN[data[j]] * gainR);
+        var cG = linToByte(SRGB_LIN[data[j + 1]] * gainG);
+        var cB = linToByte(SRGB_LIN[data[j + 2]] * gainB);
+        var Y = 0.2126729 * SRGB_LIN[cR] + 0.7151522 * SRGB_LIN[cG] + 0.0721750 * SRGB_LIN[cB];
+        var Lv = 116 * labF(Y) - 16;
+        Ls.push(Lv); Rs.push(cR); Gs.push(cG); Bs.push(cB);
+      }
+    }
+    var n = Ls.length;
+    if (n < 30) return { ok: false, error: 'too_few_beans' };
+    var order = new Array(n);
+    for (var k = 0; k < n; k++) order[k] = k;
+    order.sort(function (ia, ib) { return Ls[ia] - Ls[ib]; });
+    var cut = Math.floor(n * trim);
+    var lo = cut, hi = n - cut;
+    if (hi <= lo) { lo = 0; hi = n; }
+    var sumL = 0, sumR = 0, sumG = 0, sumB = 0, m = 0;
+    for (var q = lo; q < hi; q++) {
+      var idx = order[q];
+      sumL += Ls[idx]; sumR += Rs[idx]; sumG += Gs[idx]; sumB += Bs[idx]; m++;
+    }
+    var meanL = sumL / m;
+    var mR = Math.round(sumR / m), mG = Math.round(sumG / m), mB = Math.round(sumB / m);
+    var labAvg = rgbToLab(mR, mG, mB);
+    var cls = classifyRoast(meanL, labAvg.a, labAvg.b);
+    var warnings = [];
+    if (whiteL < 55) warnings.push('흰 종이 기준이 어두워요. 밝은 곳에서 다시 찍으면 더 정확해요.');
+    else if (wR >= 252 && wG >= 252 && wB >= 252) warnings.push('흰 종이가 너무 밝게(하얗게) 찍혔어요. 조명을 조금 줄여 다시 찍어 보세요.');
+    if (cls.note) warnings.push(cls.note);
+    return {
+      ok: true,
+      measuredL: round1(meanL),
+      measuredRGB: { r: mR, g: mG, b: mB },
+      measuredHex: hexOfRgb(mR, mG, mB),
+      whiteRef: { r: Math.round(wR), g: Math.round(wG), b: Math.round(wB) },
+      whiteRefL: round1(whiteL),
+      gain: { r: round1(gainR * 100) / 100, g: round1(gainG * 100) / 100, b: round1(gainB * 100) / 100 },
+      pixelCount: n,
+      ringCount: rr.length,
+      trim: trim,
+      a: round1(labAvg.a), b: round1(labAvg.b),
+      chroma: cls.chroma, hue: cls.hue,
+      tone: cls.tone, toneLabel: cls.toneLabel,
+      level: cls.level, levelName: cls.levelName,
+      agtron: cls.agtronEst, agtronLow: cls.agtronLow, agtronHigh: cls.agtronHigh,
+      warnings: warnings,
+      geometry: { cx: cx, cy: cy, r: r }
+    };
+  }
+
+  /* ══════════════ 데이터 ══════════════ */
+  function getBeanIds() { var a = lsGet('bean_ids', []); return Array.isArray(a) ? a : []; }
+  function getRoastIds() { var a = lsGet('roast_ids', []); return Array.isArray(a) ? a : []; }
+  function getBean(id) { if (!id) return null; var b = lsGet('bean_' + id, null); return (b && typeof b === 'object') ? b : null; }
+  function getRoast(id) { if (!id) return null; var r = lsGet('roast_' + id, null); return (r && typeof r === 'object') ? r : null; }
+  function nowIso() { try { return new Date().toISOString(); } catch (e) { return ''; } }
+  function saveBeanObj(b) { if (b && typeof b === 'object') b.updatedAt = nowIso(); lsSet('bean_' + b.id, b); }
+  function saveRoastObj(r) { if (r && typeof r === 'object') r.updatedAt = nowIso(); lsSet('roast_' + r.id, r); }
+  function newId(prefix) {
+    var table = prefix === 'b' ? 'bean_' : 'roast_';
+    var id = '';
+    for (var tries = 0; tries < 30; tries++) {
+      id = prefix + Math.random().toString(36).slice(2, 8);
+      if (id.length >= 5 && !lsHas(table + id)) return id;
+    }
+    return prefix + Date.now().toString(36);
+  }
+
+  function roastTotal(r) {
+    if (r.drop != null && !isNaN(Number(r.drop))) return Number(r.drop);
+    var cand = [];
+    ['tp', 'yellow', 'firstCrack', 'secondCrack'].forEach(function (k) {
+      if (r[k] != null && !isNaN(Number(r[k]))) cand.push(Number(r[k]));
+    });
+    return cand.length ? Math.max.apply(null, cand) : null;
+  }
+  function roastDTR(r) {
+    if (r.firstCrack == null || r.drop == null) return null;
+    var fc = Number(r.firstCrack), dr = Number(r.drop);
+    if (!(dr > 0) || fc >= dr) return null;
+    return (dr - fc) / dr * 100;
+  }
+  function roastLoss(r) {
+    if (r.greenWeight == null || r.roastedWeight == null) return null;
+    var g = Number(r.greenWeight), w = Number(r.roastedWeight);
+    if (!(g > 0) || isNaN(w)) return null;
+    return (g - w) / g * 100;
+  }
+  function roastAvgCup(r) {
+    var c = r.cupping || {};
+    var sum = 0, n = 0;
+    CUPPING.forEach(function (m) {
+      var v = Number(c[m.key]) || 0;
+      if (v >= 1 && v <= 5) { sum += v; n++; }
+    });
+    return n ? sum / n : null;
+  }
+  function isPureSample() {
+    var r = getRoastIds(), b = getBeanIds();
+    if (r.length + b.length === 0) return false;
+    var okR = true, okB = true;
+    r.forEach(function (id) { if (SAMPLE_ROAST_IDS.indexOf(id) === -1) okR = false; });
+    b.forEach(function (id) { if (SAMPLE_BEAN_IDS.indexOf(id) === -1) okB = false; });
+    return okR && okB;
+  }
+
+  /* ── 예시 데이터(스토어 예시용) ── */
+  function readExample() {
+    try {
+      var el = document.getElementById('example-data');
+      if (!el) return { beans: [], roasts: [] };
+      var data = JSON.parse(el.textContent || '{}');
+      return {
+        beans: Array.isArray(data.beans) ? data.beans : [],
+        roasts: Array.isArray(data.roasts) ? data.roasts : []
+      };
+    } catch (e) { return { beans: [], roasts: [] }; }
+  }
+  function exampleContentMap(data) {
+    data = data || readExample();
+    var out = {};
+    out['bean_ids'] = JSON.stringify(data.beans.map(function (b) { return b.id; }));
+    data.beans.forEach(function (b) { out['bean_' + b.id] = JSON.stringify(b); });
+    out['roast_ids'] = JSON.stringify(data.roasts.map(function (r) { return r.id; }));
+    data.roasts.forEach(function (r) { out['roast_' + r.id] = JSON.stringify(r); });
+    return out;
+  }
+  function seedExamples() {
+    var ex = readExample();
+    var beanIds = getBeanIds(), roastIds = getRoastIds();
+    var added = 0;
+    if (beanIds.length === 0) {
+      lsSet('bean_ids', ex.beans.map(function (b) { return b.id; }));
+      ex.beans.forEach(function (b) { saveBeanObj(b); added++; });
+    }
+    if (roastIds.length === 0) {
+      lsSet('roast_ids', ex.roasts.map(function (r) { return r.id; }));
+      ex.roasts.forEach(function (r) { saveRoastObj(r); added++; });
+    }
+    if (added > 0) toast('예시 데이터를 채웠어요');
+    renderAll();
+  }
+  function clearExamples() {
+    var r = getRoastIds(), b = getBeanIds();
+    r.forEach(function (id) { if (SAMPLE_ROAST_IDS.indexOf(id) !== -1) lsRemove('roast_' + id); });
+    b.forEach(function (id) { if (SAMPLE_BEAN_IDS.indexOf(id) !== -1) lsRemove('bean_' + id); });
+    lsSet('roast_ids', r.filter(function (id) { return SAMPLE_ROAST_IDS.indexOf(id) === -1; }));
+    lsSet('bean_ids', b.filter(function (id) { return SAMPLE_BEAN_IDS.indexOf(id) === -1; }));
+    confirmClearExamples = false;
+    openRoastId = null;
+    toast('예시 데이터를 비웠어요');
+    renderAll();
+  }
+
+  /* ══════════════ 백업 (JSON 내보내기 · 중복 없이 병합 가져오기) ══════════════ */
+  var BACKUP_APP = 'home-roasting-note';
+  var BACKUP_SCHEMA_VERSION = 3;
+  var MAX_IMPORT_BYTES = 20 * 1024 * 1024;
+
+  function pad4(n) { return ('0000' + n).slice(-4); }
+  function compactDateStamp(d) {
+    d = d || new Date();
+    return pad4(d.getFullYear()) + pad2(d.getMonth() + 1) + pad2(d.getDate());
+  }
+  function backupFileName(d) { return 'home-roasting-backup-' + compactDateStamp(d) + '.json'; }
+
+  function collectRecords() {
+    var beans = [];
+    getBeanIds().forEach(function (id) { var b = getBean(id); if (b) beans.push(b); });
+    var roasts = [];
+    getRoastIds().forEach(function (id) { var r = getRoast(id); if (r) roasts.push(r); });
+    return { beans: beans, roasts: roasts };
+  }
+
+  function buildBackupObject(now) {
+    var data = collectRecords();
+    return {
+      app: BACKUP_APP,
+      schema_version: BACKUP_SCHEMA_VERSION,
+      exported_at: (now || new Date()).toISOString(),
+      beans: data.beans,
+      roasts: data.roasts
+    };
+  }
+  function buildBackupJSON(now) { return JSON.stringify(buildBackupObject(now), null, 2); }
+
+  function canonicalJSON(v) {
+    if (v === null || typeof v !== 'object') return JSON.stringify(v);
+    if (Array.isArray(v)) return '[' + v.map(canonicalJSON).join(',') + ']';
+    var keys = Object.keys(v).sort();
+    return '{' + keys.map(function (k) { return JSON.stringify(k) + ':' + canonicalJSON(v[k]); }).join(',') + '}';
+  }
+  function fieldCount(o) {
+    var n = 0;
+    Object.keys(o || {}).forEach(function (k) {
+      if (k === 'updatedAt') return;
+      var v = o[k];
+      if (v == null || v === '') return;
+      if (Array.isArray(v) && !v.length) return;
+      if (typeof v === 'object' && !Array.isArray(v) && !Object.keys(v).length) return;
+      n++;
+    });
+    return n;
+  }
+  function timeOf(v) {
+    if (typeof v === 'number' && isFinite(v)) return v;
+    if (typeof v === 'string' && v) { var t = Date.parse(v); return isNaN(t) ? 0 : t; }
+    return 0;
+  }
+  /* 같은 id가 이미 있을 때: updatedAt이 더 최신이면 가져온 쪽으로 갱신, 아니면 건너뛴다.
+     updatedAt이 둘 다 없으면 필드가 더 많은 쪽 → 날짜가 더 최근인 쪽 순으로 고른다. */
+  function isNewerIncoming(incoming, existing) {
+    var ti = timeOf(incoming.updatedAt), te = timeOf(existing.updatedAt);
+    if (ti || te) {
+      if (ti > te) return true;
+      if (ti < te) return false;
+      return fieldCount(incoming) > fieldCount(existing);
+    }
+    var fi = fieldCount(incoming), fe = fieldCount(existing);
+    if (fi !== fe) return fi > fe;
+    var di = typeof incoming.date === 'string' ? incoming.date : '';
+    var de = typeof existing.date === 'string' ? existing.date : '';
+    return di > de;
+  }
+
+  function normalizeImportItem(kind, raw) {
+    if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
+    var id = (typeof raw.id === 'string') ? raw.id.trim() : (typeof raw.id === 'number' && isFinite(raw.id) ? String(raw.id) : '');
+    if (!id || !/^[A-Za-z0-9_-]{1,64}$/.test(id)) return null;
+    var copy = {};
+    Object.keys(raw).forEach(function (k) { copy[k] = raw[k]; });
+    copy.id = id;
+    if (kind === 'beans') {
+      if (typeof copy.name !== 'string' || !copy.name.trim()) return null;
+      copy.name = copy.name.trim();
+      if (copy.weight != null && (typeof copy.weight !== 'number' || !isFinite(copy.weight) || copy.weight < 0)) copy.weight = 0;
+    } else {
+      if (copy.beanName == null && typeof copy.name === 'string') copy.beanName = copy.name;
+      if (typeof copy.beanName !== 'string') copy.beanName = copy.beanName == null ? '' : String(copy.beanName);
+      if (!copy.beanName.trim() && !copy.date) return null;
+      if (copy.roastLevel != null && !(copy.roastLevel >= 1 && copy.roastLevel <= 5)) copy.roastLevel = 3;
+    }
+    return copy;
+  }
+
+  /* 기존 기록을 지우지 않고 더하기만 한다. 같은 id는 최신본으로 갱신하거나 그대로 둔다. */
+  function mergeBackupObject(data) {
+    var stats = { beansAdded: 0, roastsAdded: 0, updated: 0, skipped: 0, invalid: 0 };
+    if (!data || typeof data !== 'object' || Array.isArray(data)) return { ok: false, error: '홈로스팅 노트 백업 파일 형식이 아니에요. 기존 기록은 그대로 두었어요.' };
+    if (!Array.isArray(data.beans) && !Array.isArray(data.roasts)) return { ok: false, error: '백업 파일에 생두(beans)나 배전 기록(roasts) 목록이 없어요. 기존 기록은 그대로 두었어요.' };
+    var plans = [];
+    ['beans', 'roasts'].forEach(function (kind) {
+      if (!Array.isArray(data[kind])) return;
+      var prefix = kind === 'beans' ? 'bean_' : 'roast_';
+      var idsKey = kind === 'beans' ? 'bean_ids' : 'roast_ids';
+      var existingIds = (kind === 'beans' ? getBeanIds() : getRoastIds()).slice();
+      var idsSet = {};
+      existingIds.forEach(function (x) { idsSet[x] = true; });
+      var pending = {};
+      var idsChanged = false;
+      data[kind].forEach(function (raw) {
+        var item = normalizeImportItem(kind, raw);
+        if (!item) { stats.invalid++; return; }
+        var cur = pending[item.id] || (kind === 'beans' ? getBean(item.id) : getRoast(item.id));
+        if (!cur) {
+          pending[item.id] = item;
+          plans.push({ key: prefix + item.id, value: item });
+          if (!idsSet[item.id]) { existingIds.push(item.id); idsSet[item.id] = true; idsChanged = true; }
+          if (kind === 'beans') stats.beansAdded++; else stats.roastsAdded++;
+          return;
+        }
+        if (canonicalJSON(cur) === canonicalJSON(item)) { stats.skipped++; return; }
+        if (isNewerIncoming(item, cur)) {
+          pending[item.id] = item;
+          plans.push({ key: prefix + item.id, value: item });
+          if (!idsSet[item.id]) { existingIds.push(item.id); idsSet[item.id] = true; idsChanged = true; }
+          stats.updated++;
+        } else {
+          stats.skipped++;
+        }
+      });
+      if (idsChanged) plans.push({ key: idsKey, value: existingIds });
+    });
+    plans.forEach(function (p) { lsSet(p.key, p.value); });
+    return { ok: true, stats: stats };
+  }
+
+  function mergeSummaryText(stats) {
+    stats = stats || {};
+    var s = '새 생두 ' + (stats.beansAdded || 0) + '건 · 새 기록 ' + (stats.roastsAdded || 0) + '건 추가, ' + (stats.updated || 0) + '건 갱신, ' + (stats.skipped || 0) + '건 건너뜀';
+    if (stats.invalid) s += ' · 잘못된 항목 ' + stats.invalid + '건 무시';
+    return s;
+  }
+
+  function parseBackupText(text) {
+    var raw = String(text == null ? '' : text).replace(/^\uFEFF/, '').trim();
+    if (!raw) return { ok: false, error: '파일이 비어 있어요. 홈로스팅 노트에서 내보낸 JSON 파일을 골라 주세요. 기존 기록은 그대로 두었어요.' };
+    var data;
+    try { data = JSON.parse(raw); }
+    catch (e) { return { ok: false, error: 'JSON 파일을 읽지 못했어요. 홈로스팅 노트에서 내보낸 JSON 파일이 맞는지 확인해 주세요. 기존 기록은 그대로 두었어요.' }; }
+    if (!data || typeof data !== 'object' || Array.isArray(data)) return { ok: false, error: '홈로스팅 노트 백업 파일이 아니에요. 기존 기록은 그대로 두었어요.' };
+    if (!Array.isArray(data.beans) && !Array.isArray(data.roasts)) return { ok: false, error: '백업 파일에 생두(beans)나 배전 기록(roasts) 목록이 없어요. 기존 기록은 그대로 두었어요.' };
+    if (data.app && data.app !== BACKUP_APP) return { ok: false, error: '다른 앱의 JSON 파일 같아요. 홈로스팅 노트 백업 파일을 골라 주세요. 기존 기록은 그대로 두었어요.' };
+    if (!Array.isArray(data.beans)) data.beans = [];
+    if (!Array.isArray(data.roasts)) data.roasts = [];
+    return { ok: true, data: data };
+  }
+
+  /* ══════════════ 상태 ══════════════ */
+  var currentTab = 'timer';
+  var openRoastId = null;
+  var confirmDeleteRoast = false;
+  var confirmBeanId = null;
+  var confirmClearExamples = false;
+  var detailMsg = '';
+  var memoDebounce = null;
+  var savedNoteTimer = null;
+  var lastLive = 0;
+  var clockTimer = null;
+  var beanForm = { open: false, mode: 'add', id: null, process: 'washed' };
+
+  var timer = {
+    running: false, baseMs: 0, startAt: 0,
+    events: emptyEvents(),
+    editing: null, editDraft: '', editError: '',
+    beanId: '', customName: '', greenWeight: normGreen(ssGet('hr_green', DEFAULT_GREEN)), roastedWeight: '',
+    roastLevel: 3, date: todayStr(), memo: '',
+    measured: null,
+    deduct: true, resetConfirm: false, error: '', banner: null
+  };
+
+  (function restoreDraft() {
+    var d = ssGet('hr_draft', null);
+    if (!d || typeof d !== 'object') return;
+    if (typeof d.running === 'boolean') timer.running = d.running;
+    if (typeof d.baseMs === 'number' && isFinite(d.baseMs) && d.baseMs >= 0) timer.baseMs = d.baseMs;
+    if (typeof d.startAt === 'number' && isFinite(d.startAt)) timer.startAt = d.startAt;
+    if (d.events && typeof d.events === 'object') {
+      EVENT_KEYS.forEach(function (k) {
+        var v = d.events[k];
+        timer.events[k] = (typeof v === 'number' && isFinite(v) && v >= 0) ? Math.floor(v) : null;
+      });
+    }
+    if (typeof d.beanId === 'string') timer.beanId = d.beanId;
+    if (typeof d.customName === 'string') timer.customName = d.customName;
+    if (typeof d.greenWeight === 'string') timer.greenWeight = d.greenWeight;
+    if (typeof d.roastedWeight === 'string') timer.roastedWeight = d.roastedWeight;
+    if (typeof d.roastLevel === 'number' && d.roastLevel >= 1 && d.roastLevel <= 5) timer.roastLevel = d.roastLevel;
+    if (typeof d.date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d.date)) timer.date = d.date;
+    if (typeof d.memo === 'string') timer.memo = d.memo;
+    if (typeof d.deduct === 'boolean') timer.deduct = d.deduct;
+    if (d.measured && typeof d.measured === 'object' && typeof d.measured.l === 'number' && isFinite(d.measured.l)) {
+      timer.measured = { l: round1(d.measured.l), rgb: normHex(d.measured.rgb, '#8a6a4a') };
+    }
+    if (timer.events.drop != null) timer.running = false;
+    if (timer.running && !timer.startAt) timer.startAt = Date.now();
+  })();
+
+  function saveDraft() {
+    ssSet('hr_draft', {
+      running: timer.running, baseMs: timer.baseMs, startAt: timer.startAt,
+      events: timer.events, beanId: timer.beanId, customName: timer.customName,
+      greenWeight: timer.greenWeight, roastedWeight: timer.roastedWeight,
+      roastLevel: timer.roastLevel, date: timer.date, memo: timer.memo, deduct: timer.deduct,
+      measured: timer.measured ? { l: timer.measured.l, rgb: timer.measured.rgb } : null
+    });
+    ssSet('hr_green', timer.greenWeight);
+  }
+
+  function elapsedMs() {
+    return timer.baseMs + (timer.running ? Math.max(0, Date.now() - timer.startAt) : 0);
+  }
+  function elapsedSec() { return Math.floor(elapsedMs() / 1000); }
+  function anyEvent() {
+    for (var i = 0; i < EVENT_KEYS.length; i++) if (timer.events[EVENT_KEYS[i]] != null) return true;
+    return false;
+  }
+  function timerDTRInfo() {
+    var fc = timer.events.firstCrack;
+    var dropRec = timer.events.drop;
+    var end = dropRec != null ? dropRec : elapsedSec();
+    var live = dropRec == null;
+    if (fc == null || end == null || end <= 0 || fc >= end) return { value: null, live: live, end: end };
+    return { value: (end - fc) / end * 100, live: live, end: end };
+  }
+
+  /* ══════════════ 작은 UI 조각 ══════════════ */
+  var toastTimer = null;
+  function toast(msg) {
+    var t = $('#toast');
+    if (!t) return;
+    t.textContent = msg;
+    t.classList.add('is-show');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.remove('is-show'); }, 2300);
+  }
+
+  function levelBarHTML(selected, group) {
+    var h = '';
+    for (var i = 1; i <= 5; i++) {
+      var on = (selected === i);
+      h += '<button type="button" class="level-seg lv' + i + (on ? ' is-on' : '') + '" role="radio" aria-checked="' + (on ? 'true' : 'false') + '" aria-label="' + ROAST_LEVELS[i] + '" data-act="set-level" data-group="' + group + '" data-level="' + i + '"></button>';
+    }
+    return h;
+  }
+  function levelChipHTML(level) {
+    var lv = (level >= 1 && level <= 5) ? Math.round(level) : 3;
+    return '<span class="level-chip lv' + lv + '"><i aria-hidden="true"></i>' + ROAST_LEVELS[lv] + '</span>';
+  }
+
+  function validT(v, total) {
+    if (v == null || isNaN(Number(v))) return null;
+    var n = Number(v);
+    if (n < 0) return null;
+    if (n > total) n = total;
+    return n;
+  }
+  function timelineHTML(ev, total) {
+    if (total == null || !(total > 0)) {
+      return '<div class="timeline timeline-empty">' +
+        '<div class="tl-rail"><div class="tl-seg seg-none" style="width:100%"></div></div>' +
+        '<p class="hint">구간을 기록하면 여기에 배전 구간이 그려집니다.</p></div>';
+    }
+    var yv = validT(ev.yellow, total);
+    var fv = validT(ev.firstCrack, total);
+    var segs = [];
+    var cur = 0;
+    if (yv != null && yv > 0) { segs.push({ from: cur, to: yv, cls: 'seg-dry' }); cur = yv; }
+    if (fv != null && fv > cur) { segs.push({ from: cur, to: fv, cls: (yv != null ? 'seg-maillard' : 'seg-dry') }); cur = fv; }
+    if (total > cur) {
+      var cls = (fv != null) ? 'seg-develop' : (yv != null ? 'seg-maillard' : 'seg-dry');
+      segs.push({ from: cur, to: total, cls: cls });
+    }
+    if (!segs.length) segs.push({ from: 0, to: total, cls: 'seg-dry' });
+    var h = '<div class="timeline"><div class="tl-rail">';
+    segs.forEach(function (s) {
+      var w = (s.to - s.from) / total * 100;
+      if (w > 0) h += '<div class="tl-seg ' + s.cls + '" style="width:' + w.toFixed(2) + '%"></div>';
+    });
+    PHASES.forEach(function (p) {
+      var t = validT(ev[p.key], total);
+      if (t == null) return;
+      var pos = Math.max(0, Math.min(100, t / total * 100));
+      h += '<span class="tl-mark mark-' + p.key + '" style="left:' + pos.toFixed(2) + '%" title="' + p.name + ' ' + fmtTime(t) + '"></span>';
+    });
+    h += '</div>';
+    h += '<div class="tl-axis"><span class="mono">0:00</span><span class="mono">' + fmtTime(total) + '</span></div>';
+    h += '<ul class="tl-legend"><li><i class="dot-dry"></i>건조</li><li><i class="dot-maillard"></i>메일라드</li><li><i class="dot-develop"></i>디벨롭먼트</li></ul>';
+    h += '</div>';
+    return h;
+  }
+
+  function cuppingHTML(cup) {
+    cup = cup || {};
+    return CUPPING.map(function (m) {
+      var v = Number(cup[m.key]) || 0;
+      var segs = '';
+      for (var i = 1; i <= 5; i++) {
+        segs += '<button type="button" class="cup-seg' + (i <= v ? ' is-on' : '') + (i === v ? ' is-current' : '') + '" data-act="set-cupping" data-metric="' + m.key + '" data-score="' + i + '" aria-label="' + m.label + ' ' + i + '점" aria-pressed="' + (i === v ? 'true' : 'false') + '"></button>';
+      }
+      return '<div class="cup-row" data-row="' + m.key + '">' +
+        '<div class="cup-head"><span class="cup-label">' + m.label + '</span><span class="cup-score mono" id="cup-val-' + m.key + '">' + (v > 0 ? (v + '/5') : '미평가') + '</span></div>' +
+        '<div class="cup-bars" role="group" aria-label="' + m.label + ' 점수">' + segs + '</div>' +
+      '</div>';
+    }).join('');
+  }
+
+  function tagChipsHTML(tags) {
+    tags = Array.isArray(tags) ? tags : [];
+    return FLAVOR_TAGS.map(function (t) {
+      var on = tags.indexOf(t) !== -1;
+      return '<button type="button" class="chip' + (on ? ' is-on' : '') + '" data-act="toggle-tag" data-tag="' + esc(t) + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + esc(t) + '</button>';
+    }).join('');
+  }
+
+  function roastCardHTML(r) {
+    var total = roastTotal(r), dtr = roastDTR(r), avg = roastAvgCup(r);
+    return '<button type="button" class="roast-card" id="roast-item-' + esc(r.id) + '" data-act="open-roast" data-id="' + esc(r.id) + '">' +
+      '<span class="rc-top"><span class="rc-date mono">' + esc(fmtDateDots(r.date)) + '</span>' + levelChipHTML(r.roastLevel) + '</span>' +
+      '<span class="rc-name">' + esc(r.beanName) + '</span>' +
+      '<span class="rc-metrics">' +
+        '<span class="rc-m"><svg class="glyph" aria-hidden="true"><use href="#glyph-clock"></use></svg><b class="mono">' + (total != null ? fmtTime(total) : '—') + '</b></span>' +
+        '<span class="rc-m">DTR <b class="mono">' + fmtPct(dtr) + '</b></span>' +
+        '<span class="rc-m"><svg class="glyph" aria-hidden="true"><use href="#glyph-star"></use></svg><b class="mono">' + fmtRating(avg) + '</b></span>' +
+        (r.measured_l != null && !isNaN(Number(r.measured_l)) ? '<span class="rc-m">L* <b class="mono">' + Number(r.measured_l).toFixed(1) + '</b></span>' : '') +
+      '</span>' +
+    '</button>';
+  }
+
+  function beanCardHTML(b) {
+    var w = Number(b.weight) || 0;
+    var low = w <= 200;
+    var badge = w <= 0 ? '<span class="badge badge-out">소진됨</span>' : (low ? '<span class="badge badge-low">소진 임박</span>' : '');
+    var proc = PROCESS_LABELS[b.process] || '기타';
+    var originBits = [];
+    if (b.origin) originBits.push(b.origin);
+    originBits.push(proc);
+    var confirming = (confirmBeanId === b.id);
+    return '<article class="bean-card' + (low ? ' is-low' : '') + '" data-id="' + esc(b.id) + '">' +
+      '<div class="bean-head"><div class="bean-titles"><h3 class="bean-name">' + esc(b.name) + '</h3><p class="bean-origin">' + esc(originBits.join(' · ')) + '</p></div>' + badge + '</div>' +
+      '<div class="bean-stock">' +
+        '<span class="stock-num mono">' + fmtNum(w) + '<small>g</small></span>' +
+        '<div class="quick-actions">' +
+          '<button type="button" class="btn btn-quick" data-act="bean-quick" data-id="' + esc(b.id) + '" data-delta="-100"' + (w <= 0 ? ' disabled' : '') + '>-100g</button>' +
+          '<button type="button" class="btn btn-quick" data-act="bean-quick" data-id="' + esc(b.id) + '" data-delta="-200"' + (w <= 0 ? ' disabled' : '') + '>-200g</button>' +
+          '<button type="button" class="btn btn-quick" data-act="bean-quick" data-id="' + esc(b.id) + '" data-delta="500">+500g</button>' +
+        '</div>' +
+      '</div>' +
+      (b.memo ? '<p class="bean-memo">' + esc(b.memo) + '</p>' : '') +
+      '<div class="bean-foot">' +
+        '<button type="button" class="btn btn-ghost btn-sm" data-act="bean-edit" data-id="' + esc(b.id) + '"><svg class="glyph" aria-hidden="true"><use href="#glyph-pencil"></use></svg>수정</button>' +
+        '<button type="button" class="btn btn-danger-ghost btn-sm" data-act="bean-delete-ask" data-id="' + esc(b.id) + '"><svg class="glyph" aria-hidden="true"><use href="#glyph-trash"></use></svg>삭제</button>' +
+      '</div>' +
+      (confirming ? '<div class="confirm-row"><p>이 생두를 삭제할까요? 지난 배전 기록은 그대로 남습니다.</p><div class="confirm-actions">' +
+        '<button type="button" class="btn btn-danger btn-sm" data-act="bean-delete-confirm" data-id="' + esc(b.id) + '">삭제</button>' +
+        '<button type="button" class="btn btn-ghost btn-sm" data-act="bean-delete-cancel">취소</button></div></div>' : '') +
+    '</article>';
+  }
+
+  /* ══════════════ 타이머 화면 ══════════════ */
+  function renderBeanSelect() {
+    var sel = $('#timer-bean');
+    if (!sel) return;
+    var ids = getBeanIds();
+    var h = '<option value="">생두 선택…</option>';
+    ids.forEach(function (id) {
+      var b = getBean(id);
+      if (!b) return;
+      h += '<option value="' + esc(id) + '">' + esc(b.name) + ' · ' + fmtNum(b.weight) + ' g</option>';
+    });
+    h += '<option value="__custom">직접 입력</option>';
+    sel.innerHTML = h;
+    if (timer.beanId !== '__custom' && ids.indexOf(timer.beanId) === -1) timer.beanId = '';
+    sel.value = timer.beanId;
+    var isCustom = timer.beanId === '__custom';
+    var custom = $('#timer-custom-name');
+    if (custom) custom.hidden = !isCustom;
+    var hint = $('#bean-hint');
+    if (hint) hint.hidden = !(ids.length === 0 && !isCustom);
+  }
+
+  function renderPhases() {
+    var wrap = $('#phase-list');
+    if (!wrap) return;
+    var h = '';
+    PHASES.forEach(function (p) {
+      var t = timer.events[p.key];
+      if (timer.editing === p.key) {
+        h += '<div class="phase-edit" data-phase="' + p.key + '">' +
+          '<div class="phase-edit-head"><span class="phase-name">' + p.name + '</span><span class="phase-sub">시각 수정 (분:초)</span></div>' +
+          '<div class="phase-edit-row">' +
+            '<input type="text" id="phase-edit-input" class="mono" inputmode="numeric" autocomplete="off" value="' + esc(timer.editDraft) + '" aria-label="' + p.name + ' 시각 (분:초)">' +
+            '<button type="button" class="btn btn-primary btn-sm" data-act="save-edit-phase">저장</button>' +
+            '<button type="button" class="icon-btn" data-act="cancel-edit-phase" aria-label="수정 취소"><svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg></button>' +
+          '</div>' +
+          (timer.editError ? '<p class="form-error" role="alert">' + esc(timer.editError) + '</p>' : '') +
+        '</div>';
+      } else if (t != null) {
+        h += '<div class="phase-row recorded" data-phase="' + p.key + '">' +
+          '<button type="button" class="phase-done" data-act="edit-phase" data-phase="' + p.key + '" aria-label="' + p.name + ' ' + fmtTime(t) + ' 기록됨. 눌러서 시각 수정">' +
+            '<span class="phase-ico"><svg class="glyph" aria-hidden="true"><use href="#glyph-' + p.glyph + '"></use></svg></span>' +
+            '<span class="phase-txt"><span class="phase-name">' + p.name + '</span><span class="phase-sub">' + p.sub + '</span></span>' +
+            '<span class="phase-time">' + fmtTime(t) + '</span>' +
+            '<svg class="glyph phase-edit-ico" aria-hidden="true"><use href="#glyph-pencil"></use></svg>' +
+          '</button>' +
+          '<button type="button" class="icon-btn" data-act="cancel-phase" data-phase="' + p.key + '" aria-label="' + p.name + ' 기록 취소"><svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg></button>' +
+        '</div>';
+      } else {
+        h += '<button type="button" class="phase-btn" data-act="record-phase" data-phase="' + p.key + '">' +
+          '<span class="phase-ico"><svg class="glyph" aria-hidden="true"><use href="#glyph-' + p.glyph + '"></use></svg></span>' +
+          '<span class="phase-txt"><span class="phase-name">' + p.name + '</span><span class="phase-sub">' + p.sub + '</span></span>' +
+          '<span class="phase-hint">탭하여 기록</span>' +
+        '</button>';
+      }
+    });
+    wrap.innerHTML = h;
+  }
+
+  function renderTimerMeta() {
+    var ms = elapsedMs();
+    var dropRec = timer.events.drop != null;
+    var startBtn = $('#btn-start');
+    var lbl = $('#btn-start-label');
+    var use = startBtn ? startBtn.querySelector('use') : null;
+    var state = '';
+    if (timer.running) {
+      lbl.textContent = '일시정지';
+      if (use) use.setAttribute('href', '#glyph-pause');
+      startBtn.disabled = false;
+      state = '배전 중 · 구간 버튼을 한 번 누르면 시각이 기록됩니다';
+    } else if (dropRec) {
+      lbl.textContent = '배출 완료';
+      if (use) use.setAttribute('href', '#glyph-check');
+      startBtn.disabled = true;
+      state = '배출 ' + fmtTime(timer.events.drop) + ' · 아래에서 무게와 배전도를 정리하세요';
+    } else if (ms > 0) {
+      lbl.textContent = '계속';
+      if (use) use.setAttribute('href', '#glyph-play');
+      startBtn.disabled = false;
+      state = '일시정지됨 · 계속을 누르면 이어서 갑니다';
+    } else {
+      lbl.textContent = '시작';
+      if (use) use.setAttribute('href', '#glyph-play');
+      startBtn.disabled = false;
+      state = '시작을 누르면 시간이 흐릅니다';
+    }
+    var stEl = $('#clock-state');
+    if (stEl) stEl.textContent = state;
+
+    var resetBtn = $('#btn-reset');
+    if (resetBtn) {
+      var nothing = !(timer.running || ms > 0 || anyEvent() || timer.roastedWeight !== '' || timer.memo !== '' || timer.roastLevel !== 3);
+      resetBtn.disabled = nothing;
+    }
+    var rc = $('#reset-confirm');
+    if (rc) rc.hidden = !timer.resetConfirm;
+
+    var err = $('#timer-error');
+    if (err) {
+      if (timer.error) { err.textContent = timer.error; err.hidden = false; } else { err.hidden = true; }
+    }
+    var banner = $('#timer-banner');
+    if (banner) {
+      if (timer.banner) {
+        banner.hidden = false;
+        var bt = $('#banner-title'), bs = $('#banner-sub');
+        if (bt) bt.textContent = timer.banner.title;
+        if (bs) bs.textContent = timer.banner.sub;
+      } else {
+        banner.hidden = true;
+      }
+    }
+  }
+
+  function renderDTR() {
+    var el = $('#dtr-value'), sub = $('#dtr-sub');
+    if (!el || !sub) return;
+    var info = timerDTRInfo();
+    if (info.value == null) {
+      el.textContent = '—';
+      sub.textContent = (timer.events.firstCrack == null) ? '1팝 시작과 배출을 기록하면 계산됩니다' : '배출을 기록하면 최종 DTR이 확정됩니다';
+      return;
+    }
+    el.textContent = fmtPct(info.value);
+    if (timer.events.drop != null) {
+      sub.textContent = '1팝 ' + fmtTime(timer.events.firstCrack) + ' → 배출 ' + fmtTime(timer.events.drop) + ' · 최종';
+    } else {
+      sub.textContent = '1팝 ' + fmtTime(timer.events.firstCrack) + ' → 지금 ' + fmtTime(info.end) + ' 기준 · 배출하면 확정';
+    }
+  }
+
+  function renderLoss() {
+    var el = $('#loss-readout');
+    if (!el) return;
+    var g = parseWeight(timer.greenWeight);
+    var rw = String(timer.roastedWeight == null ? '' : timer.roastedWeight).trim() === '' ? NaN : parseWeight(timer.roastedWeight);
+    if (!(g > 0) || isNaN(rw)) {
+      el.innerHTML = '수분 손실률 <b class="mono">—</b>';
+      return;
+    }
+    var loss = (g - rw) / g * 100;
+    el.innerHTML = '수분 손실률 <b class="mono">' + fmtPct(loss) + '</b> <span class="loss-sub">(' + fmtNum(g) + ' g → ' + fmtNum(rw) + ' g)</span>';
+  }
+
+  function renderDeduct() {
+    var chk = $('#deduct-check'), txt = $('#deduct-text'), row = $('#deduct-row');
+    if (!chk || !txt) return;
+    var b = (timer.beanId && timer.beanId !== '__custom') ? getBean(timer.beanId) : null;
+    var w = parseWeight(timer.greenWeight);
+    var hasW = (w > 0);
+    if (!b) {
+      chk.disabled = true;
+      chk.checked = false;
+      txt.textContent = '생두 재고에 있는 품목을 고르면 저장할 때 투입 무게만큼 자동으로 차감됩니다';
+    } else {
+      chk.disabled = !hasW;
+      chk.checked = !!(timer.deduct && hasW);
+      if (hasW) {
+        if (w > (Number(b.weight) || 0)) {
+          txt.textContent = b.name + ' 재고(' + fmtNum(b.weight) + ' g)보다 많이 투입해 보유량 전부만 차감됩니다';
+        } else {
+          var after = Math.max(0, round1((Number(b.weight) || 0) - w));
+          txt.textContent = '저장할 때 ' + b.name + ' 재고에서 ' + fmtNum(w) + ' g 차감 (' + fmtNum(b.weight) + ' → ' + fmtNum(after) + ' g)';
+        }
+      } else {
+        txt.textContent = '투입 무게를 입력하면 차감량이 정해집니다';
+      }
+    }
+    if (row) row.classList.toggle('is-disabled', chk.disabled);
+  }
+
+  function renderLiveTrack() {
+    var el = $('#timer-track');
+    if (!el) return;
+    var total = timer.events.drop != null ? timer.events.drop : elapsedSec();
+    if (!(total > 0)) { el.hidden = true; el.innerHTML = ''; return; }
+    el.hidden = false;
+    el.innerHTML = timelineHTML(timer.events, total);
+  }
+
+  function updateClockText() {
+    var el = $('#clock-text');
+    if (el) el.textContent = fmtClockMs(elapsedMs());
+  }
+
+  function renderGreenChips() {
+    var wrap = $('#timer-green-chips');
+    if (!wrap) return;
+    var cur = parseWeight(timer.greenWeight);
+    $all('.chip', wrap).forEach(function (btn) {
+      var g = Number(btn.getAttribute('data-grams'));
+      var on = !isNaN(cur) && cur === g;
+      btn.classList.toggle('is-on', on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+  function setGreenChip(grams) {
+    if (!(grams > 0)) return;
+    timer.greenWeight = String(grams);
+    timer.error = '';
+    saveDraft();
+    renderTimerAll();
+  }
+  function renderMeterSaved() {
+    var el = $('#meter-saved-timer');
+    if (!el) return;
+    if (timer.measured && timer.measured.l != null) {
+      var hex = normHex(timer.measured.rgb, '#8a6a4a');
+      el.hidden = false;
+      el.innerHTML = '<span class="measured-dot" style="background:' + esc(hex) + '"></span>측정값 적용됨 · 보정 밝기 <b class="mono">L* ' + Number(timer.measured.l).toFixed(1) + '</b> <span class="mono measured-hex">' + esc(hex) + '</span>';
+    } else {
+      el.hidden = true;
+      el.innerHTML = '';
+    }
+  }
+
+  function renderTimerAll() {
+    renderBeanSelect();
+    renderPhases();
+    renderTimerMeta();
+    renderDTR();
+    renderLoss();
+    renderDeduct();
+    renderLiveTrack();
+    renderGreenChips();
+    renderMeterSaved();
+    var bar = $('#level-bar-timer');
+    if (bar) bar.innerHTML = levelBarHTML(timer.roastLevel || 3, 'timer');
+    var lc = $('#level-current-timer');
+    if (lc) lc.textContent = ROAST_LEVELS[timer.roastLevel || 3];
+    var g = $('#timer-green');
+    if (g && g.value !== timer.greenWeight) g.value = timer.greenWeight;
+    var ro = $('#timer-roasted');
+    if (ro && ro.value !== timer.roastedWeight) ro.value = timer.roastedWeight;
+    var dt = $('#timer-date');
+    if (dt && dt.value !== timer.date) dt.value = timer.date;
+    var mm = $('#timer-memo');
+    if (mm && mm.value !== timer.memo) mm.value = timer.memo;
+    var cn = $('#timer-custom-name');
+    if (cn && cn.value !== timer.customName) cn.value = timer.customName;
+    updateClockText();
+  }
+
+  /* ── 타이머 동작 ── */
+  function toggleStart() {
+    if (timer.events.drop != null) return;
+    if (timer.running) {
+      timer.baseMs = elapsedMs();
+      timer.running = false;
+    } else {
+      timer.startAt = Date.now();
+      timer.running = true;
+      timer.error = '';
+      timer.banner = null;
+      timer.resetConfirm = false;
+      buzz(10);
+    }
+    saveDraft();
+    renderTimerAll();
+  }
+  function askReset() {
+    var btn = $('#btn-reset');
+    if (btn && btn.disabled) return;
+    timer.resetConfirm = true;
+    renderTimerMeta();
+  }
+  function doReset() {
+    timer.running = false; timer.baseMs = 0; timer.startAt = 0;
+    timer.events = emptyEvents();
+    timer.editing = null; timer.editError = ''; timer.editDraft = '';
+    timer.roastedWeight = ''; timer.memo = ''; timer.roastLevel = 3; timer.measured = null;
+    timer.resetConfirm = false; timer.error = '';
+    timer.date = todayStr();
+    saveDraft();
+    renderTimerAll();
+    toast('타이머를 초기화했어요');
+  }
+  function recordPhase(key) {
+    if (timer.events[key] != null) return;
+    var ms = elapsedMs();
+    if (ms <= 0) { timer.error = '타이머를 먼저 시작해 주세요.'; renderTimerMeta(); return; }
+    var sec = Math.floor(ms / 1000);
+    timer.events[key] = sec;
+    timer.error = ''; timer.editing = null; timer.editError = '';
+    if (key === 'drop') { timer.baseMs = ms; timer.running = false; }
+    timer.banner = null;
+    buzz(key === 'drop' ? 28 : 14);
+    saveDraft();
+    renderTimerAll();
+    toast(phaseByKey(key).name + ' · ' + fmtTime(sec) + ' 기록' + (key === 'drop' ? ' · 타이머 정지' : ''));
+  }
+  function beginEditPhase(key) {
+    if (timer.events[key] == null) return;
+    timer.editing = key;
+    timer.editDraft = fmtTime(timer.events[key]);
+    timer.editError = '';
+    renderPhases();
+    var inp = $('#phase-edit-input');
+    if (inp) { try { inp.focus(); } catch (e) {} }
+  }
+  function commitEditPhase() {
+    var key = timer.editing;
+    if (!key) return;
+    var inp = $('#phase-edit-input');
+    var raw = inp ? inp.value : timer.editDraft;
+    timer.editDraft = raw;
+    var val = parseTimeInput(raw);
+    if (val == null) {
+      timer.editError = '시각은 분:초(예: 1:32)나 초 단위 숫자로 입력해 주세요.';
+      renderPhases(); focusEl('#phase-edit-input'); return;
+    }
+    var maxSec = Math.floor(elapsedMs() / 1000);
+    if (val > maxSec) {
+      timer.editError = '현재 타이머 시간(' + fmtTime(maxSec) + ')보다 큰 시각은 넣을 수 없어요.';
+      renderPhases(); focusEl('#phase-edit-input'); return;
+    }
+    timer.events[key] = val;
+    if (key === 'drop' && timer.running) { timer.running = false; }
+    timer.editing = null; timer.editError = ''; timer.error = '';
+    saveDraft();
+    renderTimerAll();
+    toast(phaseByKey(key).name + ' 시각을 ' + fmtTime(val) + '로 수정했어요');
+  }
+  function cancelEditPhase() {
+    timer.editing = null; timer.editError = '';
+    renderPhases();
+  }
+  function cancelPhase(key) {
+    if (timer.events[key] == null) return;
+    timer.events[key] = null;
+    if (timer.editing === key) { timer.editing = null; timer.editError = ''; }
+    saveDraft();
+    renderTimerAll();
+    toast(phaseByKey(key).name + ' 기록을 지웠어요');
+  }
+
+  function saveRoastFromTimer() {
+    timer.error = '';
+    var beanName = '', beanId = null, b = null;
+    if (timer.beanId === '__custom') {
+      beanName = String(timer.customName || '').trim();
+      if (!beanName) { timer.error = '직접 입력한 생두 이름을 적어 주세요.'; renderTimerMeta(); focusEl('#timer-custom-name'); return; }
+    } else if (timer.beanId) {
+      b = getBean(timer.beanId);
+      if (b) { beanName = b.name; beanId = b.id; }
+    }
+    if (!beanName) { timer.error = '생두를 고르거나 ‘직접 입력’을 선택해 이름을 적어 주세요.'; renderTimerMeta(); return; }
+    if (timer.events.drop == null) { timer.error = '‘배출’ 버튼을 눌러 배전이 끝난 시각을 기록해 주세요.'; renderTimerMeta(); return; }
+    var green = parseWeight(timer.greenWeight);
+    if (!(green > 0)) { timer.error = '투입 무게를 0보다 크게 입력해 주세요.'; renderTimerMeta(); focusEl('#timer-green'); return; }
+    var roasted = null;
+    if (String(timer.roastedWeight == null ? '' : timer.roastedWeight).trim() !== '') {
+      roasted = parseWeight(timer.roastedWeight);
+      if (isNaN(roasted)) { timer.error = '배출 무게는 0 이상의 숫자로 입력해 주세요.'; renderTimerMeta(); focusEl('#timer-roasted'); return; }
+    }
+    var date = /^\d{4}-\d{2}-\d{2}$/.test(timer.date) ? timer.date : todayStr();
+    var id = newId('r');
+    var roast = {
+      id: id, date: date, beanId: beanId, beanName: beanName,
+      greenWeight: green, roastedWeight: roasted, roastLevel: timer.roastLevel || 3,
+      tp: timer.events.tp, yellow: timer.events.yellow, firstCrack: timer.events.firstCrack,
+      secondCrack: timer.events.secondCrack, drop: timer.events.drop,
+      cupping: { acidity: 0, sweetness: 0, body: 0, bitterness: 0, clean: 0 },
+      tags: [], memo: String(timer.memo || '').trim()
+    };
+    /* 카메라 측정값은 사진 없이 보정 밝기와 짧은 색상 hex만 남긴다 */
+    if (timer.measured && timer.measured.l != null && isFinite(Number(timer.measured.l))) {
+      roast.measured_l = round1(Number(timer.measured.l));
+      roast.measured_rgb = normHex(timer.measured.rgb, '#8a6a4a');
+    }
+    var ids = getRoastIds(); ids.unshift(id);
+    lsSet('roast_ids', ids);
+    saveRoastObj(roast);
+    var deductNote = '';
+    if (b && timer.deduct) {
+      var before = Number(b.weight) || 0;
+      var after = Math.max(0, round1(before - green));
+      b.weight = after;
+      saveBeanObj(b);
+      deductNote = ' · ' + b.name + ' 재고 ' + fmtNum(before) + ' → ' + fmtNum(after) + ' g';
+    }
+    var dtrVal = roastDTR(roast);
+    timer.banner = {
+      id: id,
+      title: '배전 기록에 저장했어요',
+      sub: beanName + ' · ' + fmtTime(roast.drop) + (dtrVal != null ? ' · DTR ' + fmtPct(dtrVal) : '') + deductNote
+    };
+    timer.running = false; timer.baseMs = 0; timer.startAt = 0;
+    timer.events = emptyEvents();
+    timer.editing = null; timer.editError = ''; timer.editDraft = '';
+    timer.roastedWeight = ''; timer.memo = ''; timer.roastLevel = 3; timer.measured = null;
+    timer.resetConfirm = false; timer.error = '';
+    timer.date = todayStr();
+    buzz(24);
+    saveDraft();
+    renderAll();
+    toast('배전 기록에 저장했어요');
+  }
+  function viewSaved() {
+    if (!timer.banner) return;
+    openRoastId = timer.banner.id;
+    timer.banner = null;
+    confirmDeleteRoast = false;
+    detailMsg = '';
+    switchTab('records');
+  }
+
+  /* ══════════════ 기록 화면 ══════════════ */
+  function renderSampleActions() {
+    var pure = isPureSample();
+    ['#clear-sample-records', '#clear-sample-beans'].forEach(function (sel) {
+      var el = $(sel);
+      if (!el) return;
+      if (!pure) { el.hidden = true; el.innerHTML = ''; return; }
+      el.hidden = false;
+      if (confirmClearExamples) {
+        var n = getRoastIds().length + getBeanIds().length;
+        el.innerHTML = '<div class="confirm-row"><p>예시 데이터 ' + n + '개(배전 기록·생두)를 모두 지울까요?</p><div class="confirm-actions">' +
+          '<button type="button" class="btn btn-danger btn-sm" data-act="clear-examples-confirm">예시 데이터 지우기</button>' +
+          '<button type="button" class="btn btn-ghost btn-sm" data-act="clear-examples-cancel">취소</button></div></div>';
+      } else {
+        el.innerHTML = '<button type="button" class="btn btn-text btn-sm" data-act="clear-examples-ask">예시 데이터 비우기</button>';
+      }
+    });
+  }
+
+  function renderRecords() {
+    var listEl = $('#roast-list'), emptyEl = $('#records-empty'), countEl = $('#records-count');
+    if (!listEl) return;
+    var ids = getRoastIds();
+    var list = [];
+    ids.forEach(function (id) { var r = getRoast(id); if (r) list.push(r); });
+    list.sort(function (a, b) {
+      if (a.date === b.date) return 0;
+      return (a.date || '') < (b.date || '') ? 1 : -1;
+    });
+    if (countEl) countEl.textContent = list.length ? (list.length + '건') : '아직 없음';
+    if (!list.length) {
+      if (emptyEl) emptyEl.hidden = false;
+      listEl.innerHTML = '';
+    } else {
+      if (emptyEl) emptyEl.hidden = true;
+      listEl.innerHTML = list.map(roastCardHTML).join('');
+    }
+    renderSampleActions();
+    renderStoreLine();
+  }
+
+  /* ── 저장 위치 · 백업 UI ── */
+  function renderStoreLine() {
+    var el = $('#store-line');
+    if (!el) return;
+    el.innerHTML = '저장 위치: <b>' + esc(STORE_ENV.label) + '</b>';
+  }
+
+  function showBackupNote(msg, isError) {
+    var el = $('#import-result');
+    if (!el) return;
+    el.hidden = false;
+    el.classList.toggle('is-error', !!isError);
+    el.textContent = msg;
+  }
+
+  function exportRecords() {
+    var data = collectRecords();
+    var total = data.beans.length + data.roasts.length;
+    if (!total) {
+      showBackupNote('내보낼 생두나 배전 기록이 아직 없어요.', true);
+      toast('내보낼 기록이 없어요');
+      return { ok: false, error: 'empty' };
+    }
+    var json = buildBackupJSON(new Date());
+    var name = backupFileName(new Date());
+    try {
+      var blob = new Blob([json], { type: 'application/json' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = name;
+      a.rel = 'noopener';
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(function () {
+        try { document.body.removeChild(a); } catch (e) {}
+        try { URL.revokeObjectURL(url); } catch (e) {}
+      }, 1500);
+      showBackupNote(name + ' 파일로 내보냈어요. 생두 ' + data.beans.length + '건 · 배전 기록 ' + data.roasts.length + '건.', false);
+      toast('기록 ' + total + '건을 JSON으로 내보냈어요');
+      return { ok: true, name: name, json: json };
+    } catch (e) {
+      showBackupNote('이 화면에서는 파일 저장이 막혀 있어요. 아래 ‘JSON 텍스트 복사’를 눌러 내용을 복사해 두세요.', true);
+      return { ok: false, error: 'download_blocked' };
+    }
+  }
+
+  function showJsonText() {
+    var box = $('#json-box'), ta = $('#json-text');
+    if (!box || !ta) return null;
+    var json = buildBackupJSON(new Date());
+    ta.value = json;
+    box.hidden = false;
+    return json;
+  }
+
+  function copyBackupJSON() {
+    var json = showJsonText();
+    if (!json) { toast('복사할 기록을 만들지 못했어요'); return { ok: false }; }
+    /* 클립보드 자동 쓰기는 피클 앱 화면에서 동작하지 않으므로 쓰지 않는다.
+       화면에 글을 띄워 전체 선택한 뒤, 한 번에 복사(execCommand)하거나 길게 눌러 복사하게 한다. */
+    var copied = false;
+    try {
+      var ta = $('#json-text');
+      if (ta) {
+        ta.focus();
+        if (ta.setSelectionRange) { try { ta.setSelectionRange(0, ta.value.length); } catch (e) {} }
+        ta.select();
+        copied = !!(document.execCommand && document.execCommand('copy'));
+      }
+    } catch (e) { copied = false; }
+    if (copied) {
+      toast('백업 JSON을 복사했어요');
+      showBackupNote('백업 JSON을 복사했어요. 메시지나 메모에 붙여넣어 두면 피클 앱과 이 기기 사이에서 옮길 수 있어요.', false);
+    } else {
+      toast('아래 칸의 글을 길게 눌러 전체 선택 후 복사해 주세요');
+      showBackupNote('아래 칸에 백업 JSON을 띄웠어요. 글을 길게 눌러 전체 선택 → 복사해 주세요.', true);
+    }
+    return { ok: true, copied: copied, json: json };
+  }
+
+  function importBackupText(text) {
+    var parsed = parseBackupText(text);
+    if (!parsed.ok) {
+      showBackupNote(parsed.error, true);
+      toast('가져오지 못했어요 — 기록은 그대로예요');
+      return { ok: false, error: parsed.error };
+    }
+    var res = mergeBackupObject(parsed.data);
+    if (!res.ok) {
+      showBackupNote(res.error, true);
+      toast('가져오지 못했어요 — 기록은 그대로예요');
+      return res;
+    }
+    var summary = mergeSummaryText(res.stats);
+    showBackupNote('병합 완료: ' + summary, false);
+    toast(summary);
+    renderAll();
+    return { ok: true, summary: summary, stats: res.stats };
+  }
+
+  function importBackupFile(file) {
+    if (!file) return;
+    if (file.size > MAX_IMPORT_BYTES) {
+      showBackupNote('파일이 너무 커요(20MB 넘음). 홈로스팅 노트에서 내보낸 JSON 파일을 골라 주세요.', true);
+      return;
+    }
+    try {
+      var fr = new FileReader();
+      fr.onload = function () { importBackupText(String(fr.result == null ? '' : fr.result)); };
+      fr.onerror = function () { showBackupNote('파일을 읽지 못했어요. 기존 기록은 그대로 두었어요.', true); };
+      fr.readAsText(file, 'utf-8');
+    } catch (e) {
+      showBackupNote('파일을 읽지 못했어요. 기존 기록은 그대로 두었어요.', true);
+    }
+  }
+
+  function triggerImportPicker() {
+    var f = $('#import-file');
+    if (!f) return;
+    try { f.value = ''; } catch (e) {}
+    try { f.click(); } catch (e) {}
+  }
+
+  function flashSaved() {
+    var el = $('#detail-saved-note');
+    if (!el) return;
+    el.textContent = '저장됨';
+    el.classList.add('is-flash');
+    if (savedNoteTimer) clearTimeout(savedNoteTimer);
+    savedNoteTimer = setTimeout(function () {
+      var e2 = $('#detail-saved-note');
+      if (e2) { e2.textContent = '변경 내용은 바로 저장됩니다'; e2.classList.remove('is-flash'); }
+    }, 1400);
+  }
+
+  function detailMeasuredHTML(r) {
+    var h = '';
+    if (r && r.measured_l != null && isFinite(Number(r.measured_l))) {
+      var L = Number(r.measured_l);
+      var hex = normHex(r.measured_rgb, '#8a6a4a');
+      h += '<p class="measured-line" id="detail-measured-line"><span class="measured-dot" style="background:' + esc(hex) + '"></span>내 집 기준 밝기 <b class="mono">L* ' + L.toFixed(1) + '</b> <span class="mono measured-hex">' + esc(hex) + '</span></p>';
+      var others = [];
+      getRoastIds().forEach(function (id) {
+        if (!r.id || id === r.id) return;
+        var o = getRoast(id);
+        if (o && o.measured_l != null && isFinite(Number(o.measured_l))) others.push(o);
+      });
+      others.sort(function (a, b) {
+        if (a.date === b.date) return 0;
+        return (a.date || '') < (b.date || '') ? 1 : -1;
+      });
+      if (others.length) {
+        h += '<p class="measured-others">지난 배전 밝기: ' + others.slice(0, 5).map(function (o) {
+          return esc(fmtDateDots(o.date).slice(5)) + ' L* ' + Number(o.measured_l).toFixed(1);
+        }).join(' · ') + '</p>';
+      }
+    } else {
+      h += '<p class="measured-line is-empty" id="detail-measured-line">아직 측정값이 없어요. 카메라로 재면 이전 배전과 같은 기준(밝기 L*)으로 비교할 수 있어요.</p>';
+    }
+    return h;
+  }
+
+  function renderDetail() {
+    var view = $('#records-detail-view');
+    var listView = $('#records-list-view');
+    if (!view || !listView) return;
+    if (!openRoastId) { view.hidden = true; view.innerHTML = ''; listView.hidden = false; return; }
+    var r = getRoast(openRoastId);
+    if (!r) { openRoastId = null; view.hidden = true; view.innerHTML = ''; listView.hidden = false; return; }
+    listView.hidden = true;
+    view.hidden = false;
+    var total = roastTotal(r), dtr = roastDTR(r), loss = roastLoss(r), avg = roastAvgCup(r);
+    var cup = r.cupping || {};
+    var tags = Array.isArray(r.tags) ? r.tags : [];
+    var lv = (r.roastLevel >= 1 && r.roastLevel <= 5) ? Math.round(r.roastLevel) : 3;
+    var h = '';
+    h += '<div class="detail-top">' +
+      '<button type="button" class="btn btn-ghost btn-back" data-act="close-detail"><svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-left"></use></svg>기록 목록</button>' +
+      '<span class="autosave-note" id="detail-saved-note">변경 내용은 바로 저장됩니다</span>' +
+    '</div>';
+    h += '<div class="plate riveted detail-card">' +
+      '<div class="detail-head">' +
+        '<label class="sr-only" for="detail-date">배전 날짜</label>' +
+        '<input type="date" id="detail-date" value="' + esc(r.date || '') + '">' +
+        levelChipHTML(lv) +
+      '</div>' +
+      '<h2 class="detail-name">' + esc(r.beanName) + '</h2>' +
+      '<div class="stat-grid">' +
+        '<div class="stat"><span class="stat-k">총 시간</span><span class="stat-v mono">' + (total != null ? fmtTime(total) : '—') + '</span></div>' +
+        '<div class="stat"><span class="stat-k">DTR</span><span class="stat-v mono">' + fmtPct(dtr) + '</span></div>' +
+        '<div class="stat"><span class="stat-k">손실률</span><span class="stat-v mono">' + fmtPct(loss) + '</span></div>' +
+        '<div class="stat"><span class="stat-k">투입 무게</span><span class="stat-v mono">' + (r.greenWeight != null ? fmtNum(r.greenWeight) + ' g' : '—') + '</span></div>' +
+        '<div class="stat"><span class="stat-k">배출 무게</span><span class="stat-v mono">' + (r.roastedWeight != null ? fmtNum(r.roastedWeight) + ' g' : '—') + '</span></div>' +
+        '<div class="stat"><span class="stat-k">평균 별점</span><span class="stat-v mono"><svg class="glyph" aria-hidden="true"><use href="#glyph-star"></use></svg><span id="detail-star-value">' + fmtRating(avg) + '</span></span></div>' +
+      '</div>' +
+      '<div class="field">' +
+        '<span class="label-text">배전도</span>' +
+        '<div class="level-bar" id="detail-level-bar" role="radiogroup" aria-label="배전도">' + levelBarHTML(lv, 'detail') + '</div>' +
+        '<p class="level-current" id="detail-level-current">' + ROAST_LEVELS[lv] + '</p>' +
+      '</div>' +
+      '<div class="meter-box" id="detail-meter">' +
+        '<div class="meter-actions">' +
+          '<button type="button" class="btn btn-ghost btn-sm" data-act="meter-start" data-target="detail">📷 카메라로 배전도 측정</button>' +
+          '<button type="button" class="btn btn-text btn-sm" data-act="sheet-open">A4 보정 시트</button>' +
+        '</div>' +
+        detailMeasuredHTML(r) +
+      '</div>' +
+    '</div>';
+
+    h += '<div class="plate">' +
+      '<h3 class="plate-title">타임라인</h3>' +
+      timelineHTML(r, total) +
+      '<div class="ev-grid">';
+    PHASES.forEach(function (p) {
+      var v = r[p.key];
+      h += '<div class="ev-item">' +
+        '<label for="ev-' + p.key + '">' + p.name + '</label>' +
+        '<div class="ev-field">' +
+          '<input type="text" class="ev-input mono" id="ev-' + p.key + '" data-ev="' + p.key + '" inputmode="numeric" autocomplete="off" placeholder="—" value="' + (v != null ? fmtTime(v) : '') + '" aria-label="' + p.name + ' 시각">' +
+          (v != null ? '<button type="button" class="icon-btn" data-act="clear-event" data-ev="' + p.key + '" aria-label="' + p.name + ' 시각 지우기"><svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg></button>' : '') +
+        '</div>' +
+      '</div>';
+    });
+    h += '</div>' +
+      '<p class="hint">시각은 분:초(예: 7:58)나 초 숫자로 고칠 수 있어요. 비우면 지워집니다.</p>' +
+      '<div class="field-row">' +
+        '<div class="field"><label for="detail-green">투입 무게 (g)</label><input type="number" id="detail-green" inputmode="numeric" min="0" step="1" value="' + (r.greenWeight != null ? esc(r.greenWeight) : '') + '"></div>' +
+        '<div class="field"><label for="detail-roasted">배출 무게 (g)</label><input type="number" id="detail-roasted" inputmode="numeric" min="0" step="1" value="' + (r.roastedWeight != null ? esc(r.roastedWeight) : '') + '"></div>' +
+      '</div>' +
+      (detailMsg ? '<p class="form-error" role="alert">' + esc(detailMsg) + '</p>' : '') +
+    '</div>';
+
+    h += '<div class="plate">' +
+      '<h3 class="plate-title">커핑 맛 평가</h3>' +
+      '<p class="hint">항목의 칸을 눌러 1~5점을 매기세요. 같은 점수를 다시 누르면 지워집니다.</p>' +
+      '<div class="cupping-rows">' + cuppingHTML(cup) + '</div>' +
+    '</div>';
+
+    h += '<div class="plate">' +
+      '<h3 class="plate-title">향미 태그</h3>' +
+      '<div class="tag-chips">' + tagChipsHTML(tags) + '</div>' +
+      '<div class="field">' +
+        '<label for="detail-memo">자유 메모</label>' +
+        '<textarea id="detail-memo" rows="3" placeholder="향, 단맛, 목넘김, 다음에 바꿀 점…">' + esc(r.memo || '') + '</textarea>' +
+      '</div>' +
+    '</div>';
+
+    h += '<div class="detail-danger">';
+    if (confirmDeleteRoast) {
+      h += '<div class="confirm-row"><p>이 배전 기록을 삭제할까요? 삭제하면 되돌릴 수 없습니다.</p><div class="confirm-actions">' +
+        '<button type="button" class="btn btn-danger btn-sm" data-act="delete-roast-confirm">삭제</button>' +
+        '<button type="button" class="btn btn-ghost btn-sm" data-act="delete-roast-cancel">취소</button></div></div>';
+    } else {
+      h += '<button type="button" class="btn btn-danger-ghost btn-block" data-act="delete-roast-ask"><svg class="glyph" aria-hidden="true"><use href="#glyph-trash"></use></svg>이 기록 삭제</button>';
+    }
+    h += '</div>';
+
+    view.innerHTML = h;
+  }
+
+  function setCupping(metric, score) {
+    if (!openRoastId) return;
+    var r = getRoast(openRoastId);
+    if (!r) return;
+    r.cupping = r.cupping || {};
+    var cur = Number(r.cupping[metric]) || 0;
+    var next = (cur === score) ? 0 : score;
+    r.cupping[metric] = next;
+    saveRoastObj(r);
+    var row = null;
+    $all('.cup-row').forEach(function (el) { if (el.getAttribute('data-row') === metric) row = el; });
+    if (row) {
+      $all('.cup-seg', row).forEach(function (seg) {
+        var s = Number(seg.getAttribute('data-score'));
+        seg.classList.toggle('is-on', s <= next);
+        seg.classList.toggle('is-current', s === next);
+        seg.setAttribute('aria-pressed', s === next ? 'true' : 'false');
+      });
+      var val = $('#cup-val-' + metric);
+      if (val) val.textContent = next > 0 ? (next + '/5') : '미평가';
+    }
+    var star = $('#detail-star-value');
+    if (star) star.textContent = fmtRating(roastAvgCup(r));
+    flashSaved();
+  }
+
+  function toggleTag(tag) {
+    if (!openRoastId) return;
+    var r = getRoast(openRoastId);
+    if (!r) return;
+    var tags = Array.isArray(r.tags) ? r.tags.slice() : [];
+    var i = tags.indexOf(tag);
+    if (i === -1) tags.push(tag); else tags.splice(i, 1);
+    r.tags = tags;
+    saveRoastObj(r);
+    $all('.tag-chips .chip').forEach(function (btn) {
+      if (btn.getAttribute('data-tag') === tag) {
+        var on = tags.indexOf(tag) !== -1;
+        btn.classList.toggle('is-on', on);
+        btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      }
+    });
+    flashSaved();
+  }
+
+  function onDetailFieldChange(t) {
+    if (!openRoastId) return false;
+    var r = getRoast(openRoastId);
+    if (!r) return false;
+    var id = t.id || '';
+    if (id === 'detail-date') {
+      var dv = String(t.value || '').trim();
+      if (/^\d{4}-\d{2}-\d{2}$/.test(dv)) { r.date = dv; saveRoastObj(r); flashSaved(); }
+      else { t.value = r.date || ''; }
+      return true;
+    }
+    if (id === 'detail-green' || id === 'detail-roasted') {
+      var raw = String(t.value == null ? '' : t.value).trim();
+      var field = id === 'detail-green' ? 'greenWeight' : 'roastedWeight';
+      if (raw === '') {
+        if (field === 'roastedWeight') { r.roastedWeight = null; detailMsg = ''; saveRoastObj(r); renderDetail(); flashSaved(); return true; }
+        detailMsg = '투입 무게를 입력해 주세요.'; renderDetail(); return true;
+      }
+      var n = parseWeight(raw);
+      if (isNaN(n)) { detailMsg = '무게는 0 이상의 숫자로 입력해 주세요.'; renderDetail(); return true; }
+      if (field === 'greenWeight' && !(n > 0)) { detailMsg = '투입 무게는 0보다 커야 합니다.'; renderDetail(); return true; }
+      r[field] = n;
+      detailMsg = '';
+      saveRoastObj(r);
+      renderDetail();
+      flashSaved();
+      return true;
+    }
+    if (t.classList && t.classList.contains('ev-input')) {
+      var key = t.getAttribute('data-ev');
+      var rawEv = String(t.value == null ? '' : t.value).trim();
+      var val = null;
+      if (rawEv !== '' && rawEv !== '—' && rawEv !== '-') {
+        val = parseTimeInput(rawEv);
+        if (val == null) { detailMsg = '시각은 분:초(예: 7:58)나 초 단위 숫자로 입력해 주세요.'; renderDetail(); return true; }
+        if (val > 7200) { detailMsg = '2시간이 넘는 시각은 넣을 수 없어요.'; renderDetail(); return true; }
+      }
+      r[key] = val;
+      detailMsg = '';
+      saveRoastObj(r);
+      renderDetail();
+      flashSaved();
+      return true;
+    }
+    return false;
+  }
+
+  function deleteRoastConfirmed() {
+    if (!openRoastId) return;
+    var id = openRoastId;
+    lsRemove('roast_' + id);
+    var ids = getRoastIds().filter(function (x) { return x !== id; });
+    lsSet('roast_ids', ids);
+    openRoastId = null;
+    confirmDeleteRoast = false;
+    detailMsg = '';
+    renderRecords();
+    renderDetail();
+    toast('배전 기록을 삭제했어요');
+  }
+
+  /* ══════════════ 생두 화면 ══════════════ */
+  function renderBeansTab() {
+    var listEl = $('#bean-list'), emptyEl = $('#beans-empty'), sumEl = $('#beans-summary');
+    if (!listEl) return;
+    var ids = getBeanIds();
+    var beans = [];
+    ids.forEach(function (id) { var b = getBean(id); if (b) beans.push(b); });
+    var totalW = 0, lowN = 0;
+    beans.forEach(function (b) {
+      var w = Number(b.weight) || 0;
+      totalW += w;
+      if (w <= 200) lowN++;
+    });
+    if (sumEl) {
+      sumEl.textContent = beans.length
+        ? (beans.length + '종 · ' + fmtNum(Math.round(totalW)) + ' g' + (lowN ? ' · 소진 임박 ' + lowN + '종' : ''))
+        : '등록된 생두 없음';
+    }
+    if (!beans.length) {
+      if (emptyEl) emptyEl.hidden = false;
+      listEl.innerHTML = '';
+    } else {
+      if (emptyEl) emptyEl.hidden = true;
+      listEl.innerHTML = beans.map(beanCardHTML).join('');
+    }
+    if (beanForm.open && beanForm.mode === 'edit' && !getBean(beanForm.id)) closeBeanForm();
+    updateProcessChips();
+    renderSampleActions();
+  }
+
+  function updateProcessChips() {
+    $all('#bean-process .chip').forEach(function (c) {
+      var on = c.getAttribute('data-process') === beanForm.process;
+      c.classList.toggle('is-on', on);
+      c.setAttribute('aria-checked', on ? 'true' : 'false');
+    });
+  }
+  function beanErr(msg) {
+    var el = $('#bean-form-error');
+    if (!el) return;
+    if (msg) { el.textContent = msg; el.hidden = false; } else { el.textContent = ''; el.hidden = true; }
+  }
+  function closeBeanForm() {
+    beanForm.open = false;
+    beanForm.mode = 'add';
+    beanForm.id = null;
+    beanErr('');
+    var f = $('#bean-form');
+    if (f) f.hidden = true;
+  }
+  function openBeanForm(mode, id) {
+    var b = (mode === 'edit' && id) ? getBean(id) : null;
+    beanForm.open = true;
+    beanForm.mode = b ? 'edit' : 'add';
+    beanForm.id = b ? b.id : null;
+    beanForm.process = b ? (PROCESS_KEYS.indexOf(b.process) !== -1 ? b.process : 'other') : 'washed';
+    var title = $('#bean-form-title');
+    if (title) title.textContent = b ? '생두 수정' : '새 생두';
+    $('#bean-name').value = b ? (b.name || '') : '';
+    $('#bean-origin').value = b ? (b.origin || '') : '';
+    $('#bean-weight').value = b ? String(b.weight != null ? b.weight : '') : '';
+    $('#bean-memo').value = b ? (b.memo || '') : '';
+    beanErr('');
+    confirmBeanId = null;
+    var f = $('#bean-form');
+    if (f) f.hidden = false;
+    updateProcessChips();
+    renderBeansTab();
+    try { f.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {}
+    focusEl('#bean-name');
+  }
+  function saveBeanForm() {
+    var name = String($('#bean-name').value || '').trim();
+    var origin = String($('#bean-origin').value || '').trim();
+    var memo = String($('#bean-memo').value || '').trim();
+    var wRaw = String($('#bean-weight').value == null ? '' : $('#bean-weight').value).trim();
+    if (!name) { beanErr('생두 이름을 입력해 주세요.'); focusEl('#bean-name'); return; }
+    if (wRaw === '') { beanErr('보유 무게를 입력해 주세요. 없으면 0을 적어 주세요.'); focusEl('#bean-weight'); return; }
+    var w = parseWeight(wRaw);
+    if (isNaN(w)) { beanErr('보유 무게는 0 이상의 숫자로 입력해 주세요.'); focusEl('#bean-weight'); return; }
+    if (beanForm.mode === 'edit' && beanForm.id) {
+      var b = getBean(beanForm.id);
+      if (!b) { beanErr('고치려는 생두를 찾을 수 없어요. 목록에서 다시 골라 주세요.'); return; }
+      b.name = name;
+      b.origin = origin;
+      b.process = beanForm.process;
+      b.weight = w;
+      b.memo = memo;
+      saveBeanObj(b);
+      toast('생두 정보를 저장했어요');
+    } else {
+      var id = newId('b');
+      var obj = { id: id, name: name, origin: origin, process: beanForm.process, weight: w, memo: memo };
+      var ids = getBeanIds();
+      ids.push(id);
+      lsSet('bean_ids', ids);
+      saveBeanObj(obj);
+      toast('생두를 추가했어요');
+    }
+    closeBeanForm();
+    renderAll();
+  }
+  function beanQuick(id, delta) {
+    var b = getBean(id);
+    if (!b) return;
+    var before = Number(b.weight) || 0;
+    var after = Math.max(0, round1(before + delta));
+    if (after === before) return;
+    b.weight = after;
+    saveBeanObj(b);
+    renderBeansTab();
+    renderBeanSelect();
+    renderDeduct();
+    renderTimerMeta();
+    if (after === 0) toast(b.name + ' 재고를 다 썼어요 (0 g)');
+    else if (after <= 200 && before > 200) toast(b.name + ' ' + fmtNum(after) + ' g · 소진 임박');
+    else toast(b.name + ' · ' + fmtNum(before) + ' → ' + fmtNum(after) + ' g');
+  }
+  function doDeleteBean(id) {
+    lsRemove('bean_' + id);
+    var ids = getBeanIds().filter(function (x) { return x !== id; });
+    lsSet('bean_ids', ids);
+    confirmBeanId = null;
+    if (beanForm.open && beanForm.mode === 'edit' && beanForm.id === id) closeBeanForm();
+    if (timer.beanId === id) { timer.beanId = ''; saveDraft(); }
+    renderAll();
+    toast('생두를 삭제했어요');
+  }
+
+  function setLevel(group, lv) {
+    if (!(lv >= 1 && lv <= 5)) return;
+    if (group === 'timer') {
+      timer.roastLevel = lv;
+      saveDraft();
+      var bar = $('#level-bar-timer');
+      if (bar) bar.innerHTML = levelBarHTML(lv, 'timer');
+      var lc = $('#level-current-timer');
+      if (lc) lc.textContent = ROAST_LEVELS[lv];
+      renderTimerMeta();
+    } else if (group === 'detail' && openRoastId) {
+      var r = getRoast(openRoastId);
+      if (!r) return;
+      r.roastLevel = lv;
+      saveRoastObj(r);
+      renderDetail();
+      flashSaved();
+    }
+  }
+
+  /* ══════════════ 카메라 배전도 측정 UI ══════════════ */
+  var meter = {
+    open: false, target: 'timer', loading: false, error: '',
+    pixels: null, W: 0, H: 0, cx: 0.5, cy: 0.5, r: METER_DEF_R,
+    result: null, dragging: false, raf: 0
+  };
+  var sheet = { open: false };
+
+  function syncModalClass() {
+    try { document.body.classList.toggle('modal-open', !!(meter.open || sheet.open)); } catch (e) {}
+  }
+
+  function meterOverlayHTML() {
+    var W = meter.W, H = meter.H;
+    if (!W || !H) return '';
+    var o = METER_RING_OUTER, inn = METER_RING_INNER;
+    var ox = o * W, oy = o * H, ow = W - 2 * ox, oh = H - 2 * oy;
+    var ix = inn * W, iy = inn * H, iw = W - 2 * ix, ih = H - 2 * iy;
+    var cx = meter.cx * W, cy = meter.cy * H, rad = meter.r * Math.min(W, H);
+    function f(n) { return (Math.round(n * 10) / 10); }
+    return '' +
+      '<path d="M' + f(ox) + ' ' + f(oy) + 'H' + f(ox + ow) + 'V' + f(oy + oh) + 'H' + f(ox) + 'Z ' +
+      'M' + f(ix) + ' ' + f(iy) + 'V' + f(iy + ih) + 'H' + f(ix + iw) + 'V' + f(iy) + 'Z" ' +
+      'fill="rgba(255,255,255,0.18)" fill-rule="evenodd" stroke="#FFFFFF" stroke-width="2" vector-effect="non-scaling-stroke" stroke-dasharray="7 5"/>' +
+      '<rect x="' + f(ix) + '" y="' + f(iy) + '" width="' + f(iw) + '" height="' + f(ih) + '" fill="none" stroke="#FFE2BE" stroke-width="1.5" vector-effect="non-scaling-stroke" stroke-dasharray="3 4" opacity="0.85"/>' +
+      '<circle cx="' + f(cx) + '" cy="' + f(cy) + '" r="' + f(rad) + '" fill="rgba(224,145,69,0.20)" stroke="#FFB25E" stroke-width="2.5" vector-effect="non-scaling-stroke"/>' +
+      '<path d="M' + f(cx - 10) + ' ' + f(cy) + 'H' + f(cx + 10) + 'M' + f(cx) + ' ' + f(cy - 10) + 'V' + f(cy + 10) + '" fill="none" stroke="#FFB25E" stroke-width="1.5" vector-effect="non-scaling-stroke" opacity="0.95"/>';
+  }
+  function drawMeterOverlay() {
+    var svg = $('#meter-svg');
+    if (svg) svg.innerHTML = meterOverlayHTML();
+    var tag = $('#meter-tag-bean');
+    if (tag) {
+      tag.style.left = (meter.cx * 100).toFixed(2) + '%';
+      tag.style.top = (meter.cy * 100).toFixed(2) + '%';
+    }
+  }
+  function sizeMeterStage() {
+    var stage = $('#meter-stage'), inner = $('#meter-stage-inner');
+    if (!stage || !inner || !meter.W || !meter.H) return;
+    var maxW = stage.clientWidth || 320;
+    var vh = window.innerHeight || 720;
+    var maxH = Math.min(vh * 0.40, 420);
+    var sc = Math.min(maxW / meter.W, maxH / meter.H);
+    var dw = Math.max(120, Math.round(meter.W * sc));
+    var dh = Math.max(120, Math.round(meter.H * sc));
+    if (dw > maxW) { dh = Math.round(dh * maxW / dw); dw = maxW; }
+    inner.style.width = dw + 'px';
+    inner.style.height = dh + 'px';
+    var svg = $('#meter-svg');
+    if (svg) svg.setAttribute('viewBox', '0 0 ' + meter.W + ' ' + meter.H);
+    drawMeterOverlay();
+  }
+  function renderMeterResult() {
+    var res = meter.result;
+    var errEl = $('#meter-error');
+    var applyBtn = $('#meter-apply');
+    if (errEl) {
+      if (meter.error) { errEl.textContent = meter.error; errEl.hidden = false; }
+      else { errEl.hidden = true; errEl.textContent = ''; }
+    }
+    if (!res) {
+      if (applyBtn) applyBtn.disabled = true;
+      ['#meter-level-name', '#meter-L', '#meter-agtron', '#meter-tone', '#meter-hex'].forEach(function (sel) {
+        var el = $(sel); if (el) el.textContent = '—';
+      });
+      var w0 = $('#meter-warn'); if (w0) { w0.hidden = true; w0.textContent = ''; }
+      var chip0 = $('#meter-level-chip');
+      if (chip0) chip0.className = 'level-chip lv3 meter-level-chip';
+      return;
+    }
+    if (applyBtn) applyBtn.disabled = false;
+    var chip = $('#meter-level-chip');
+    if (chip) chip.className = 'level-chip lv' + res.level + ' meter-level-chip';
+    var ln = $('#meter-level-name'); if (ln) ln.textContent = res.levelName;
+    var LEl = $('#meter-L'); if (LEl) LEl.textContent = res.measuredL.toFixed(1);
+    var ag = $('#meter-agtron'); if (ag) ag.textContent = res.agtronLow + '~' + res.agtronHigh;
+    var tone = $('#meter-tone'); if (tone) tone.textContent = res.toneLabel;
+    var hexEl = $('#meter-hex'); if (hexEl) hexEl.textContent = res.measuredHex;
+    var dot = $('#meter-swatch-dot'); if (dot) dot.style.background = res.measuredHex;
+    var warn = $('#meter-warn');
+    if (warn) {
+      if (res.warnings && res.warnings.length) { warn.textContent = res.warnings.join(' '); warn.hidden = false; }
+      else { warn.hidden = true; warn.textContent = ''; }
+    }
+  }
+  function renderMeterUI() {
+    var modal = $('#meter-modal');
+    if (!modal) return;
+    modal.hidden = !meter.open;
+    syncModalClass();
+    if (!meter.open) return;
+    var loading = $('#meter-loading'), intro = $('#meter-intro'), wrap = $('#meter-stage-wrap');
+    var hasPx = !!(meter.pixels && meter.W && meter.H);
+    if (loading) loading.hidden = !meter.loading;
+    if (intro) intro.hidden = meter.loading || hasPx;
+    if (wrap) wrap.hidden = !(hasPx && !meter.loading);
+    var tn = $('#meter-target-note');
+    if (tn) tn.textContent = meter.target === 'detail' ? '적용하면 이 배전 기록의 배전도와 측정값이 저장됩니다.' : '적용하면 지금 배전도의 배전도 바가 자동으로 맞춰집니다.';
+    if (hasPx) {
+      var rEl = $('#meter-r'), rv = $('#meter-r-val');
+      if (rEl) rEl.value = String(Math.round(meter.r * 100));
+      if (rv) rv.textContent = Math.round(meter.r * 100) + '%';
+      drawMeterOverlay();
+      sizeMeterStage();
+    }
+    renderMeterResult();
+  }
+  function openMeterModal(target) {
+    meter.target = target === 'detail' ? 'detail' : 'timer';
+    meter.open = true;
+    meter.error = '';
+    meter.loading = false;
+    meter.pixels = null; meter.result = null; meter.W = 0; meter.H = 0;
+    meter.cx = 0.5; meter.cy = 0.5; meter.r = METER_DEF_R;
+    renderMeterUI();
+  }
+  function closeMeterModal() {
+    meter.open = false; meter.loading = false; meter.error = '';
+    meter.pixels = null; meter.result = null; meter.W = 0; meter.H = 0;
+    meter.dragging = false;
+    if (meter.raf) { try { (window.cancelAnimationFrame || clearTimeout)(meter.raf); } catch (e) {} meter.raf = 0; }
+    var cv = $('#meter-canvas');
+    if (cv) { try { cv.width = 1; cv.height = 1; } catch (e) {} }
+    renderMeterUI();
+  }
+  function startMeterPick(mode) {
+    var input = mode === 'gallery' ? $('#meter-file-gallery') : $('#meter-file-camera');
+    if (!input) return;
+    try { input.value = ''; } catch (e) {}
+    try { input.click(); } catch (e) {}
+  }
+  function startMeter(target) {
+    openMeterModal(target);
+    startMeterPick('camera');
+  }
+  function handleMeterFile(file) {
+    if (!file) return;
+    meter.error = ''; meter.loading = true; meter.pixels = null; meter.result = null; meter.W = 0; meter.H = 0;
+    renderMeterUI();
+    function fail(msg) {
+      meter.loading = false;
+      meter.error = msg || '사진을 읽지 못했어요. 다른 사진으로 다시 시도해 주세요.';
+      renderMeterUI();
+    }
+    try {
+      var reader = new FileReader();
+      reader.onerror = function () { fail(); };
+      reader.onload = function () {
+        var img = new Image();
+        img.onerror = function () { fail('사진을 불러오지 못했어요. JPG·PNG 사진으로 다시 시도해 주세요.'); };
+        img.onload = function () {
+          try {
+            var sw = img.naturalWidth || img.width, sh = img.naturalHeight || img.height;
+            if (!sw || !sh) { fail('사진 크기를 읽지 못했어요.'); return; }
+            var sc = Math.min(1, METER_MAX_SIDE / Math.max(sw, sh));
+            var W = Math.max(1, Math.round(sw * sc)), H = Math.max(1, Math.round(sh * sc));
+            var cv = $('#meter-canvas');
+            if (!cv) { fail('화면을 준비하지 못했어요.'); return; }
+            cv.width = W; cv.height = H;
+            var ctx = cv.getContext('2d', { willReadFrequently: true }) || cv.getContext('2d');
+            if (!ctx) { fail('이 화면에서는 사진을 분석할 수 없어요.'); return; }
+            ctx.drawImage(img, 0, 0, W, H);
+            var idata = ctx.getImageData(0, 0, W, H);
+            meter.pixels = { width: idata.width, height: idata.height, data: idata.data };
+            meter.W = W; meter.H = H;
+            meter.cx = 0.5; meter.cy = 0.5; meter.r = METER_DEF_R;
+            meter.loading = false; meter.error = '';
+            renderMeterUI();
+            recalcMeter();
+          } catch (e) { fail('사진을 분석하지 못했어요. 다른 사진으로 다시 시도해 주세요.'); }
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    } catch (e) { fail(); }
+  }
+  function recalcMeter() {
+    if (!meter.pixels) { meter.result = null; renderMeterResult(); return; }
+    drawMeterOverlay();
+    var res;
+    try { res = analyzeRoastPixels(meter.pixels, { cx: meter.cx, cy: meter.cy, r: meter.r }); }
+    catch (e) { res = { ok: false, error: 'analyze_failed' }; }
+    if (res && res.ok) { meter.result = res; meter.error = ''; }
+    else {
+      meter.result = null;
+      meter.error = res && res.error === 'too_few_white'
+        ? '흰 종이 기준 영역을 찾지 못했어요. 시트의 흰 여백이 화면 바깥 링 안에 들어오게 다시 찍어 주세요.'
+        : res && res.error === 'too_few_beans'
+          ? '원두 영역이 너무 작아요. 사진 위 가이드를 원두에 맞추거나 원 크기를 키워 보세요.'
+          : '사진을 분석하지 못했어요. 다른 사진으로 다시 시도해 주세요.';
+    }
+    renderMeterResult();
+  }
+  function scheduleMeterRecalc() {
+    if (meter.raf) return;
+    var raf = window.requestAnimationFrame || function (fn) { return setTimeout(fn, 16); };
+    meter.raf = raf(function () { meter.raf = 0; recalcMeter(); });
+  }
+  function meterPointerUpdate(e) {
+    var inner = $('#meter-stage-inner');
+    if (!inner || !meter.W) return;
+    var rect = inner.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    var u = (e.clientX - rect.left) / rect.width;
+    var v = (e.clientY - rect.top) / rect.height;
+    meter.cx = Math.max(0.12, Math.min(0.88, u));
+    meter.cy = Math.max(0.12, Math.min(0.88, v));
+    drawMeterOverlay();
+    scheduleMeterRecalc();
+  }
+  function applyMeterResult() {
+    var res = meter.result;
+    if (!res) return;
+    var level = res.level, L = round1(res.measuredL), hex = normHex(res.measuredHex, '#8a6a4a');
+    if (meter.target === 'detail' && openRoastId) {
+      var r = getRoast(openRoastId);
+      if (!r) { closeMeterModal(); return; }
+      r.roastLevel = level;
+      r.measured_l = L;
+      r.measured_rgb = hex;
+      saveRoastObj(r);
+      closeMeterModal();
+      renderDetail();
+      flashSaved();
+      toast('배전도를 ' + ROAST_LEVELS[level] + roParticle(ROAST_LEVELS[level]) + ' 맞췄어요 · L* ' + L.toFixed(1));
+    } else {
+      timer.roastLevel = level;
+      timer.measured = { l: L, rgb: hex };
+      saveDraft();
+      closeMeterModal();
+      renderTimerAll();
+      toast('배전도를 ' + ROAST_LEVELS[level] + roParticle(ROAST_LEVELS[level]) + ' 맞췄어요 · L* ' + L.toFixed(1));
+    }
+  }
+
+  /* ══════════════ A4 보정 시트 ══════════════ */
+  function sizeSheetPreview() {
+    var pv = $('#sheet-preview');
+    if (!pv) return;
+    var pw = pv.clientWidth;
+    if (!pw) return;
+    pv.style.setProperty('--sheet-scale', String(pw / (210 * 96 / 25.4)));
+  }
+  function openSheetModal() {
+    sheet.open = true;
+    var m = $('#sheet-modal');
+    if (m) m.hidden = false;
+    syncModalClass();
+    sizeSheetPreview();
+  }
+  function closeSheetModal() {
+    sheet.open = false;
+    var m = $('#sheet-modal');
+    if (m) m.hidden = true;
+    syncModalClass();
+  }
+  function printSheet() {
+    try {
+      if (typeof window.print === 'function') window.print();
+      toast('인쇄 창이 열리지 않으면 ‘이미지로 저장’을 누르거나 대화로 보낸 PDF를 인쇄해 주세요');
+    } catch (e) {
+      toast('이 화면에서는 인쇄 창을 열 수 없어요. ‘이미지로 저장’을 눌러 주세요');
+    }
+  }
+  function drawSheetCanvas() {
+    var M = 150 / 25.4; /* 150 dpi: 1 mm = 5.9055 px → 1240 × 1754 */
+    var W = Math.round(210 * M), H = Math.round(297 * M);
+    var cv = document.createElement('canvas');
+    cv.width = W; cv.height = H;
+    var ctx = cv.getContext && cv.getContext('2d');
+    if (!ctx) return null;
+    var FONT = "'Pretendard', 'Noto Sans KR', 'Noto Sans CJK KR', 'Apple SD Gothic Neo', sans-serif";
+    var SERIF = "'Hahmlet', 'Noto Serif CJK KR', Georgia, serif";
+    function mm(x) { return x * M; }
+    ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, W, H);
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillStyle = '#1E1610';
+    ctx.font = '700 ' + mm(5.2) + 'px ' + SERIF;
+    ctx.fillText('홈로스팅 노트 · 배전도 촬영 가이드 시트 (A4 100%)', W / 2, mm(16.5));
+    ctx.font = '400 ' + mm(3.1) + 'px ' + FONT; ctx.fillStyle = '#5B4B41';
+    ctx.fillText('인쇄 설정: A4 · 배율 100%(실제 크기) — 가운데 원 지름 8 cm', W / 2, mm(24.5));
+    ctx.font = '700 ' + mm(3.5) + 'px ' + FONT; ctx.fillStyle = '#9C5119';
+    ctx.fillText('사진 찍을 때: 굵은 네 모서리를 화면 가이드의 바깥 사각 링 모서리에 맞추세요', W / 2, mm(34.5));
+    /* 프레임 */
+    var fx = mm(30), fy = mm(44), fw = mm(150), fh = mm(150);
+    ctx.save();
+    ctx.strokeStyle = '#B7A895'; ctx.lineWidth = Math.max(1, mm(0.35)); ctx.setLineDash([mm(2), mm(1.6)]);
+    ctx.strokeRect(fx, fy, fw, fh);
+    ctx.restore();
+    /* 네 모서리 굵은 L자 */
+    ctx.fillStyle = '#1E1610';
+    var cLen = mm(16), cTh = mm(2), off = mm(1.6);
+    ctx.fillRect(fx - off, fy - off, cTh, cLen); ctx.fillRect(fx - off, fy - off, cLen, cTh);
+    ctx.fillRect(fx + fw + off - cTh, fy - off, cTh, cLen); ctx.fillRect(fx + fw + off - cLen, fy - off, cLen, cTh);
+    ctx.fillRect(fx - off, fy + fh + off - cLen, cTh, cLen); ctx.fillRect(fx - off, fy + fh + off - cTh, cLen, cTh);
+    ctx.fillRect(fx + fw + off - cTh, fy + fh + off - cLen, cTh, cLen); ctx.fillRect(fx + fw + off - cLen, fy + fh + off - cTh, cLen, cTh);
+    /* 흰 기준 문구 */
+    ctx.font = '700 ' + mm(3.4) + 'px ' + FONT; ctx.fillStyle = '#6B594D';
+    ctx.fillText('흰 기준 영역 (그림자 없이 촬영)', fx + fw / 2, fy + mm(13));
+    ctx.fillText('흰 기준 영역 (그림자 없이 촬영)', fx + fw / 2, fy + fh - mm(13));
+    ctx.save(); ctx.translate(fx + mm(16), fy + fh / 2); ctx.rotate(-Math.PI / 2);
+    ctx.fillText('흰 기준 영역 (그림자 없이 촬영)', 0, 0); ctx.restore();
+    ctx.save(); ctx.translate(fx + fw - mm(16), fy + fh / 2); ctx.rotate(Math.PI / 2);
+    ctx.fillText('흰 기준 영역 (그림자 없이 촬영)', 0, 0); ctx.restore();
+    /* 원두 원 (지름 80mm) */
+    var cx = mm(105), cy = mm(119), cr = mm(40);
+    ctx.beginPath(); ctx.arc(cx, cy, cr, 0, Math.PI * 2);
+    ctx.fillStyle = '#FFFFFF'; ctx.fill();
+    ctx.strokeStyle = '#B86420'; ctx.lineWidth = mm(0.7); ctx.stroke();
+    ctx.fillStyle = '#1E1610'; ctx.font = '700 ' + mm(4.3) + 'px ' + FONT;
+    ctx.fillText('여기에 원두 한 줌을', cx, cy - mm(4.4));
+    ctx.fillText('펴서 올리세요', cx, cy + mm(1.2));
+    ctx.fillStyle = '#5B4B41'; ctx.font = '400 ' + mm(3.2) + 'px ' + FONT;
+    ctx.fillText('원두가 원 밖으로 나오지 않게', cx, cy + mm(8.6));
+    ctx.fillText('고르게 펴 주세요', cx, cy + mm(13.2));
+    /* 참고 패치 */
+    var ps = mm(17), pTop = mm(202), cx1 = mm(105 - 22), cx2 = mm(105 + 22);
+    ctx.fillStyle = '#767676'; ctx.fillRect(cx1 - ps / 2, pTop, ps, ps);
+    ctx.strokeStyle = '#8C7A68'; ctx.lineWidth = Math.max(1, mm(0.3)); ctx.strokeRect(cx1 - ps / 2, pTop, ps, ps);
+    ctx.fillStyle = '#3A2317'; ctx.fillRect(cx2 - ps / 2, pTop, ps, ps);
+    ctx.strokeStyle = '#8C7A68'; ctx.strokeRect(cx2 - ps / 2, pTop, ps, ps);
+    ctx.textBaseline = 'top'; ctx.textAlign = 'center';
+    ctx.fillStyle = '#3D2F26'; ctx.font = '600 ' + mm(3.1) + 'px ' + FONT;
+    ctx.fillText('회색 18% 참고 패치', cx1, pTop + ps + mm(1.8));
+    ctx.fillText('짙은 갈색 참고 패치', cx2, pTop + ps + mm(1.8));
+    ctx.fillStyle = '#6B594D'; ctx.font = '500 ' + mm(2.7) + 'px ' + FONT;
+    ctx.fillText('(다크 로스트 기준)', cx2, pTop + ps + mm(6.2));
+    /* 단계 안내·꼬리말 */
+    ctx.textBaseline = 'middle'; ctx.fillStyle = '#3D2F26'; ctx.font = '600 ' + mm(3.2) + 'px ' + FONT;
+    ctx.fillText('① 흰 A4 그대로 100% 인쇄   ② 중앙 원에 원두 한 줌 고르게 펴기', W / 2, mm(244));
+    ctx.fillText('③ 굵은 네 모서리를 화면 가이드 링에 맞춰 촬영   ④ 그림자 없는 밝은 곳에서', W / 2, mm(250));
+    ctx.fillStyle = '#8C7A68'; ctx.font = '400 ' + mm(2.8) + 'px ' + FONT;
+    ctx.fillText('홈로스팅 노트 · 배전도 촬영 가이드 시트 · A4 100%', W / 2, mm(284));
+    return cv;
+  }
+  function saveSheetImage() {
+    try {
+      var cv = drawSheetCanvas();
+      if (!cv) { toast('이 화면에서는 이미지 저장이 안 돼요. 대화로 보낸 PDF를 인쇄해 주세요'); return; }
+      var url = cv.toDataURL('image/png');
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = 'home-roasting-a4-calibration-sheet.png';
+      a.style.display = 'none';
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(function () { try { document.body.removeChild(a); } catch (e) {} }, 1200);
+      toast('A4 보정 시트를 PNG 이미지로 준비했어요');
+    } catch (e) {
+      toast('이 화면에서는 이미지 저장이 안 돼요. 대화로 보낸 PDF를 인쇄해 주세요');
+    }
+  }
+
+  /* ══════════════ 화면 전환과 전체 렌더 ══════════════ */
+  function renderAll() {
+    renderTimerAll();
+    renderRecords();
+    renderDetail();
+    renderBeansTab();
+  }
+
+  function switchTab(name) {
+    if (['timer', 'records', 'beans'].indexOf(name) === -1) name = 'timer';
+    currentTab = name;
+    ssSet('hr_tab', name);
+    $all('.tab').forEach(function (b) {
+      var on = b.getAttribute('data-tab') === name;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+      b.setAttribute('tabindex', on ? '0' : '-1');
+    });
+    ['timer', 'records', 'beans'].forEach(function (n) {
+      var p = document.getElementById('panel-' + n);
+      if (p) p.hidden = (n !== name);
+    });
+    if (name === 'records') { renderRecords(); renderDetail(); }
+    if (name === 'beans') renderBeansTab();
+    try { window.scrollTo(0, 0); } catch (e) {}
+  }
+
+  /* ══════════════ 동작 연결 ══════════════ */
+  function handleAction(act, el) {
+    switch (act) {
+      case 'switch-tab': switchTab(el.getAttribute('data-tab')); break;
+      case 'start-pause': toggleStart(); break;
+      case 'reset-ask': askReset(); break;
+      case 'reset-confirm': doReset(); break;
+      case 'reset-cancel': timer.resetConfirm = false; renderTimerMeta(); break;
+      case 'record-phase': recordPhase(el.getAttribute('data-phase')); break;
+      case 'edit-phase': beginEditPhase(el.getAttribute('data-phase')); break;
+      case 'cancel-edit-phase': cancelEditPhase(); break;
+      case 'save-edit-phase': commitEditPhase(); break;
+      case 'cancel-phase': cancelPhase(el.getAttribute('data-phase')); break;
+      case 'save-roast': saveRoastFromTimer(); break;
+      case 'view-saved': viewSaved(); break;
+      case 'dismiss-banner': timer.banner = null; renderTimerMeta(); break;
+      case 'goto-timer': switchTab('timer'); break;
+      case 'goto-records': switchTab('records'); break;
+      case 'goto-beans': switchTab('beans'); break;
+      case 'seed-examples': seedExamples(); break;
+      case 'clear-examples-ask': confirmClearExamples = true; renderSampleActions(); break;
+      case 'clear-examples-confirm': clearExamples(); break;
+      case 'clear-examples-cancel': confirmClearExamples = false; renderSampleActions(); break;
+      case 'export-json': exportRecords(); break;
+      case 'import-json': triggerImportPicker(); break;
+      case 'copy-json': copyBackupJSON(); break;
+      case 'open-roast':
+        openRoastId = el.getAttribute('data-id');
+        confirmDeleteRoast = false;
+        detailMsg = '';
+        renderDetail();
+        try { window.scrollTo(0, 0); } catch (e) {}
+        break;
+      case 'close-detail':
+        openRoastId = null;
+        confirmDeleteRoast = false;
+        detailMsg = '';
+        renderRecords();
+        renderDetail();
+        try { window.scrollTo(0, 0); } catch (e) {}
+        break;
+      case 'delete-roast-ask': confirmDeleteRoast = true; renderDetail(); break;
+      case 'delete-roast-cancel': confirmDeleteRoast = false; renderDetail(); break;
+      case 'delete-roast-confirm': deleteRoastConfirmed(); break;
+      case 'clear-event':
+        if (openRoastId) {
+          var rr = getRoast(openRoastId);
+          if (rr) {
+            rr[el.getAttribute('data-ev')] = null;
+            detailMsg = '';
+            saveRoastObj(rr);
+            renderDetail();
+            flashSaved();
+          }
+        }
+        break;
+      case 'set-cupping': setCupping(el.getAttribute('data-metric'), Number(el.getAttribute('data-score'))); break;
+      case 'toggle-tag': toggleTag(el.getAttribute('data-tag')); break;
+      case 'set-green': setGreenChip(Number(el.getAttribute('data-grams'))); break;
+      case 'meter-start': startMeter(el.getAttribute('data-target')); break;
+      case 'meter-pick': startMeterPick(el.getAttribute('data-mode')); break;
+      case 'meter-apply': applyMeterResult(); break;
+      case 'meter-close': closeMeterModal(); break;
+      case 'sheet-open': openSheetModal(); break;
+      case 'sheet-close': closeSheetModal(); break;
+      case 'sheet-print': printSheet(); break;
+      case 'sheet-save-image': saveSheetImage(); break;
+      case 'set-level': setLevel(el.getAttribute('data-group'), Number(el.getAttribute('data-level'))); break;
+      case 'set-process': beanForm.process = el.getAttribute('data-process'); updateProcessChips(); break;
+      case 'bean-add': confirmBeanId = null; openBeanForm('add', null); break;
+      case 'bean-edit': confirmBeanId = null; openBeanForm('edit', el.getAttribute('data-id')); break;
+      case 'bean-quick': beanQuick(el.getAttribute('data-id'), Number(el.getAttribute('data-delta'))); break;
+      case 'bean-delete-ask': confirmBeanId = el.getAttribute('data-id'); renderBeansTab(); break;
+      case 'bean-delete-cancel': confirmBeanId = null; renderBeansTab(); break;
+      case 'bean-delete-confirm': doDeleteBean(el.getAttribute('data-id')); break;
+      case 'bean-form-save': saveBeanForm(); break;
+      case 'bean-form-cancel': closeBeanForm(); renderBeansTab(); break;
+      default: break;
+    }
+  }
+
+  function bindEvents() {
+    document.addEventListener('click', function (e) {
+      var t = e.target;
+      var el = (t && t.closest) ? t.closest('[data-act]') : null;
+      if (!el) return;
+      handleAction(el.getAttribute('data-act'), el);
+    });
+
+    var tabbar = $('.tabs');
+    if (tabbar) {
+      tabbar.addEventListener('keydown', function (e) {
+        if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+        var tabs = $all('.tab');
+        var idx = -1;
+        for (var i = 0; i < tabs.length; i++) if (tabs[i].getAttribute('data-tab') === currentTab) idx = i;
+        if (idx === -1) return;
+        var next = (idx + (e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length;
+        switchTab(tabs[next].getAttribute('data-tab'));
+        try { tabs[next].focus(); } catch (err) {}
+        e.preventDefault();
+      });
+    }
+
+    var beanSel = $('#timer-bean');
+    beanSel.addEventListener('change', function () {
+      timer.beanId = beanSel.value;
+      var isCustom = timer.beanId === '__custom';
+      var cn = $('#timer-custom-name');
+      if (cn) cn.hidden = !isCustom;
+      var hint = $('#bean-hint');
+      if (hint) hint.hidden = !(getBeanIds().length === 0 && !isCustom);
+      if (isCustom) focusEl('#timer-custom-name');
+      timer.error = '';
+      saveDraft();
+      renderDeduct();
+      renderTimerMeta();
+    });
+    $('#timer-custom-name').addEventListener('input', function () { timer.customName = this.value; saveDraft(); });
+    $('#timer-green').addEventListener('input', function () {
+      timer.greenWeight = this.value;
+      timer.error = '';
+      saveDraft();
+      renderGreenChips();
+      renderLoss();
+      renderDeduct();
+      renderTimerMeta();
+    });
+    $('#timer-roasted').addEventListener('input', function () {
+      timer.roastedWeight = this.value;
+      timer.error = '';
+      saveDraft();
+      renderLoss();
+      renderTimerMeta();
+    });
+    $('#timer-date').addEventListener('change', function () { timer.date = this.value || todayStr(); saveDraft(); });
+    $('#timer-memo').addEventListener('input', function () { timer.memo = this.value; saveDraft(); renderTimerMeta(); });
+    $('#deduct-check').addEventListener('change', function () { timer.deduct = this.checked; saveDraft(); });
+
+    document.addEventListener('input', function (e) {
+      var t = e.target;
+      if (!t) return;
+      if (t.id === 'phase-edit-input') {
+        timer.editDraft = t.value;
+        if (timer.editError) {
+          timer.editError = '';
+          var box = t.closest ? t.closest('.phase-edit') : null;
+          if (box) { var fe = box.querySelector('.form-error'); if (fe) fe.hidden = true; }
+        }
+      }
+      if (t.id === 'detail-memo') {
+        var id = openRoastId;
+        if (!id) return;
+        var val = t.value;
+        if (memoDebounce) clearTimeout(memoDebounce);
+        memoDebounce = setTimeout(function () {
+          var r = getRoast(id);
+          if (!r) return;
+          r.memo = val;
+          saveRoastObj(r);
+          flashSaved();
+        }, 450);
+      }
+    });
+
+    document.addEventListener('change', function (e) {
+      var t = e.target;
+      if (!t) return;
+      if (t.classList && t.classList.contains('ev-input')) { onDetailFieldChange(t); return; }
+      if (t.id === 'detail-date' || t.id === 'detail-green' || t.id === 'detail-roasted') onDetailFieldChange(t);
+    });
+
+    document.addEventListener('keydown', function (e) {
+      var t = e.target;
+      if (e.key === 'Escape' || e.keyCode === 27) {
+        if (sheet.open) { closeSheetModal(); return; }
+        if (meter.open) { closeMeterModal(); return; }
+      }
+      if (!t) return;
+      if (t.id === 'phase-edit-input' && (e.key === 'Enter' || e.keyCode === 13)) { e.preventDefault(); commitEditPhase(); }
+      else if (t.classList && t.classList.contains('ev-input') && (e.key === 'Enter' || e.keyCode === 13)) { e.preventDefault(); try { t.blur(); } catch (err) {} }
+    });
+
+    var fCam = $('#meter-file-camera');
+    if (fCam) fCam.addEventListener('change', function () {
+      var f = this.files && this.files[0];
+      try { this.value = ''; } catch (e) {}
+      if (f) handleMeterFile(f);
+    });
+    var fGal = $('#meter-file-gallery');
+    if (fGal) fGal.addEventListener('change', function () {
+      var f = this.files && this.files[0];
+      try { this.value = ''; } catch (e) {}
+      if (f) handleMeterFile(f);
+    });
+    var importFile = $('#import-file');
+    if (importFile) importFile.addEventListener('change', function () {
+      var f = this.files && this.files[0];
+      try { this.value = ''; } catch (e) {}
+      if (f) importBackupFile(f);
+    });
+    var mRange = $('#meter-r');
+    if (mRange) mRange.addEventListener('input', function () {
+      var pct = Number(this.value) || 26;
+      pct = Math.max(10, Math.min(42, pct));
+      meter.r = pct / 100;
+      var rv = $('#meter-r-val'); if (rv) rv.textContent = pct + '%';
+      scheduleMeterRecalc();
+    });
+    var mInner = $('#meter-stage-inner');
+    if (mInner) {
+      mInner.addEventListener('pointerdown', function (e) {
+        if (!meter.pixels || !meter.open) return;
+        meter.dragging = true;
+        try { if (mInner.setPointerCapture && e.pointerId != null) mInner.setPointerCapture(e.pointerId); } catch (err) {}
+        meterPointerUpdate(e);
+        if (e.preventDefault) e.preventDefault();
+      });
+    }
+    window.addEventListener('pointermove', function (e) { if (meter.dragging && meter.open && meter.pixels) meterPointerUpdate(e); });
+    window.addEventListener('pointerup', function () { meter.dragging = false; });
+    window.addEventListener('pointercancel', function () { meter.dragging = false; });
+    window.addEventListener('resize', function () {
+      if (meter.open && meter.pixels) sizeMeterStage();
+      if (sheet.open) sizeSheetPreview();
+    });
+
+    document.addEventListener('visibilitychange', function () {
+      if (document.visibilityState === 'hidden') saveDraft();
+    });
+    window.addEventListener('pagehide', function () { saveDraft(); });
+  }
+
+  function registerServiceWorker() {
+    try {
+      if (STORE_ENV.mode === 'pickle') return;
+      if (typeof navigator === 'undefined' || !navigator.serviceWorker) return;
+      var loc = window.location;
+      if (!loc) return;
+      var host = String(loc.hostname || '');
+      if (loc.protocol !== 'https:' && host !== 'localhost' && host !== '127.0.0.1') return;
+      navigator.serviceWorker.register('./sw.js').catch(function () {});
+    } catch (e) {}
+  }
+
+  function init() {
+    $('#timer-green').value = timer.greenWeight;
+    $('#timer-roasted').value = timer.roastedWeight;
+    $('#timer-date').value = timer.date || todayStr();
+    $('#timer-memo').value = timer.memo;
+    $('#timer-custom-name').value = timer.customName;
+    $('#deduct-check').checked = !!timer.deduct;
+
+    bindEvents();
+    renderAll();
+    var savedTab = ssGet('hr_tab', 'timer');
+    if (savedTab !== 'records' && savedTab !== 'beans') savedTab = 'timer';
+    switchTab(savedTab);
+    registerServiceWorker();
+
+    clockTimer = setInterval(function () {
+      updateClockText();
+      if (timer.running) {
+        var now = Date.now();
+        if (now - lastLive >= 250) {
+          lastLive = now;
+          renderDTR();
+          renderLiveTrack();
+        }
+      }
+    }, 80);
+  }
+
+  /* 시험용(순수 함수) 내보내기 — 화면 동작에는 쓰이지 않는다 */
+  if (typeof window !== 'undefined') {
+    window.__hr = {
+      parseTimeInput: parseTimeInput, parseWeight: parseWeight,
+      fmtTime: fmtTime, fmtClockMs: fmtClockMs, fmtPct: fmtPct, fmtNum: fmtNum, fmtRating: fmtRating,
+      roastTotal: roastTotal, roastDTR: roastDTR, roastLoss: roastLoss, roastAvgCup: roastAvgCup,
+      timelineHTML: timelineHTML, levelBarHTML: levelBarHTML, cuppingHTML: cuppingHTML,
+      tagChipsHTML: tagChipsHTML, roastCardHTML: roastCardHTML, beanCardHTML: beanCardHTML,
+      exampleContentMap: exampleContentMap,
+      analyzeRoastPixels: analyzeRoastPixels, classifyRoast: classifyRoast, rgbToLab: rgbToLab,
+      hexOfRgb: hexOfRgb, agtronFromL: agtronFromL, normGreen: normGreen, normHex: normHex, roParticle: roParticle,
+      GREEN_CHIPS: GREEN_CHIPS, METER_DEF_R: METER_DEF_R, drawSheetCanvas: drawSheetCanvas,
+      STORE_ENV: STORE_ENV, collectRecords: collectRecords, buildBackupObject: buildBackupObject,
+      buildBackupJSON: buildBackupJSON, backupFileName: backupFileName, canonicalJSON: canonicalJSON,
+      isNewerIncoming: isNewerIncoming, mergeBackupObject: mergeBackupObject, mergeSummaryText: mergeSummaryText,
+      parseBackupText: parseBackupText, importBackupText: importBackupText, exportRecords: exportRecords,
+      copyBackupJSON: copyBackupJSON, getBeanIds: getBeanIds, getRoastIds: getRoastIds,
+      getBean: getBean, getRoast: getRoast, saveBeanObj: saveBeanObj, saveRoastObj: saveRoastObj, lsGet: lsGet, lsSet: lsSet
+    };
+  }
+
+  if (typeof document !== 'undefined' && document.getElementById) {
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+    else init();
+  }
+})();
+</script>
+</body>
+</html>
